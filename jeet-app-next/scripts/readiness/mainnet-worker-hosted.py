@@ -6,10 +6,12 @@ Worker in finally. Only its fixed disposable marker and read quotas are written.
 No synthetic trades or launches are inserted into historical index streams.
 """
 import concurrent.futures
+import collections
 import hashlib
 import json
 import os
 import pathlib
+import re
 import secrets
 import subprocess
 import sys
@@ -41,11 +43,32 @@ report = {'endpoint': URL, 'requests': 0, 'checks': [], 'solanaRequests': 0,
 
 
 def run_cli(args, label):
+    # This isolated restart test must exercise the code just deployed, rather
+    # than a prior active object deferred for Cloudflare's default 300 seconds.
+    if args[0] == 'deploy':
+        args = [*args, '--durable-objects-code-update-mode', 'immediate']
     result = subprocess.run(['node', str(cli), *args], cwd=app,
                             env=dict(os.environ, WRANGLER_SEND_METRICS='false'),
                             text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     (private / (label + '.log')).write_text(result.stdout.replace(TOKEN, '[REDACTED]'))
     assert result.returncode == 0, label + ' failed; inspect protected log'
+    if args[0] == 'deploy':
+        match = re.search(r'Current Version ID: ([a-f0-9-]{36})', result.stdout)
+        assert match, 'Missing uploaded Worker version ID'
+        # Verify the scoped deployment through Cloudflare's documented REST
+        # activation path; this changes neither code nor any other Worker.
+        auth = tomllib.loads((pathlib.Path.home() / '.config/.wrangler/config/default.toml').read_text())['oauth_token']
+        req = urllib.request.Request(
+            'https://api.cloudflare.com/client/v4/accounts/' + ACCOUNT + '/workers/scripts/' + WORKER + '/deployments',
+            data=json.dumps({'strategy': 'percentage', 'versions': [{'version_id': match[1], 'percentage': 100}],
+                             'code_update_strategy': {'mode': 'immediate'}}).encode(),
+            headers={'Authorization': 'Bearer ' + auth, 'Content-Type': 'application/json',
+                     'User-Agent': 'JeeT-Launch-Backend/1.0'}, method='POST')
+        with urllib.request.urlopen(req, timeout=20) as response:
+            activation = json.load(response)
+        assert activation['success'], 'Immediate activation rejected'
+        report.setdefault('activations', []).append({'label': label, 'versionId': match[1],
+                                                     'deploymentId': activation['result']['id'], 'mode': 'immediate'})
     return result.stdout
 
 
@@ -116,9 +139,29 @@ try:
     history = call('historySnapshot', [NAMESPACE, PROGRAM + ':curve'])
     assert history['events'] == [], 'Fixture must not contain fabricated historical events'
     report['historyScope'] = 'Empty fixture-program history only; no deployed JeeT Mainnet program acceptance'
+    # Wrangler resolves aliases differently for an entry point outside the
+    # configured Worker directory. Pin both paths in a separate temporary
+    # config while preserving the exact account, name, bindings and migrations.
+    probe_config = private / 'recovery-probe-config.json'
+    probe_cfg = dict(cfg, main=str(app / 'scripts/readiness/mainnet-worker-recovery-probe.mjs'))
+    probe_cfg['alias'] = {'node:sqlite': str(app / 'workers/shared-devnet/src/sqlite-unavailable.ts')}
+    probe_config.write_text(json.dumps(probe_cfg))
     probe_attempted = True
-    run_cli(['deploy', str(app / 'scripts/readiness/mainnet-worker-recovery-probe.mjs'),
-             '--config', str(config)], 'recovery-probe-deploy')
+    run_cli(['deploy', '--config', str(probe_config)], 'recovery-probe-deploy')
+    # A successful upload can precede activation at the request-serving edge.
+    # Wait only for this authenticated diagnostic surface, with a fixed bound.
+    for attempt in range(12):
+        report['requests'] += 1
+        status, state = raw('__jeet_probe_state', [])
+        if status == 200 and isinstance(state, dict) and 'instance' in state:
+            break
+        assert status in [400, 503], 'Unexpected recovery probe readiness response: ' + str(status)
+        time.sleep(1)
+    else:
+        raise AssertionError('Recovery probe did not activate within the bounded readiness check')
+    time.sleep(2)
+    stable = call('__jeet_probe_state', [])
+    assert stable['instance'] == state['instance'], 'Probe instance changed before quota acceptance'
     nonce = secrets.token_hex(32)
     assert call('__jeet_probe_seed', [nonce]) is True
     remaining = 60 - time.time() % 60
@@ -129,15 +172,26 @@ try:
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         outcomes = list(pool.map(lambda _: raw('admit', [client, 'read']), range(61)))
     report['requests'] += len(outcomes)
-    assert all(status == 200 for status, value in outcomes)
-    assert sum(value is True for status, value in outcomes) == 60
-    assert sum(value is False for status, value in outcomes) == 1
+    report['quotaOutcomes'] = {'httpStatusCounts': dict(collections.Counter(status for status, value in outcomes)),
+                               'admitted': sum(value is True for status, value in outcomes),
+                               'denied': sum(value is False for status, value in outcomes)}
+    assert all(status == 200 for status, value in outcomes), 'Quota requests returned non-200 responses; see quotaOutcomes'
+    assert report['quotaOutcomes']['admitted'] == 60, 'Unexpected admitted quota count; see quotaOutcomes'
+    assert report['quotaOutcomes']['denied'] == 1, 'Unexpected denied quota count; see quotaOutcomes'
     check('61 independent concurrent HTTP requests share a 60-request client allowance')
     before = call('__jeet_probe_state', [])
     assert before['marker'] == nonce and before['globalRead'][0]['count'] >= 60
     report['requests'] += 1
     assert raw('__jeet_probe_abort', [])[0] == 503
-    after = call('__jeet_probe_state', [])
+    for attempt in range(12):
+        report['requests'] += 1
+        status, after = raw('__jeet_probe_state', [])
+        if status == 200:
+            break
+        assert status == 503, 'Unexpected restart readiness response: ' + str(status)
+        time.sleep(1)
+    else:
+        raise AssertionError('Object did not recover within the bounded readiness check')
     assert before['instance'] != after['instance'] and after['marker'] == nonce
     assert int(time.time() // 60) == minute, 'Quota window changed during acceptance'
     assert after['globalRead'][0]['window'] == before['globalRead'][0]['window']
@@ -158,9 +212,20 @@ finally:
         if probe_attempted:
             run_cli(['deploy', '--config', str(config)], 'normal-worker-restored')
             report['normalWorkerRestored'] = True
+            for attempt in range(12):
+                report['requests'] += 1
+                status, _ = raw('__jeet_probe_state', [])
+                if status == 400:
+                    break
+                assert status in [200, 503], 'Unexpected normal Worker readiness response: ' + str(status)
+                time.sleep(1)
+            else:
+                raise AssertionError('Normal Worker did not activate within the bounded readiness check')
             for op in ['__jeet_probe_seed', '__jeet_probe_state', '__jeet_probe_abort', '__jeet_probe_clear']:
                 report['requests'] += 1
                 assert raw(op, [secrets.token_hex(32)] if op.endswith('seed') else [])[0] == 400
+            assert call('checkpoint', [NAMESPACE, 'launch-activations-v1']) == cursor
+            report['normalWorkerHealthy'] = True
             check('Normal Worker restored and all temporary diagnostic operations removed')
         final = api('/workers/scripts')
         assert next(x for x in final if x['id'] == 'jeet-launch-shared-devnet')['modified_on'] == devnet_before

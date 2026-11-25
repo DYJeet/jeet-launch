@@ -1,0 +1,38 @@
+{
+  "recordedOn": "2026-11-25",
+  "baseCommit": "63a92cd4cb893ba7758d641a096573dfc0850dcb",
+  "scope": "Interrupted isolated Mainnet read-preview hosted validation recovery",
+  "newHostedTestsExecuted": false,
+  "currentAccess": {
+    "codespace": "symmetrical-adventure-544vrwjwxppcv7wx",
+    "status": "BLOCKED",
+    "reason": "Existing Codespace URL redirects to GitHub sign-in in the available browser; protected processes, receipts, credentials and current Worker health cannot be inspected."
+  },
+  "recoveredPriorEvidence": {
+    "authentication": "PASS reported in prior session; not repeated",
+    "sqliteNamespaceIsolation": "PASS reported in prior session; not repeated",
+    "networkAndRequestValidation": "PASS reported in prior session; not repeated",
+    "normalWorkerRestoration": "Prior session observed authenticated checkpoint HTTP 200 and diagnostic operation HTTP 400; current state unverified",
+    "restartPersistenceAndQuotas": "NOT PASSED: previous harness attempts exited unsuccessfully; latest protected failure receipt requires Codespace access"
+  },
+  "remainingTests": {
+    "currentWorkerHealthAndNormalCode": "BLOCKED",
+    "forcedRestartRecovery": "BLOCKED",
+    "persistentMarkerAndCheckpointRecovery": "BLOCKED",
+    "concurrentSharedClientAllowance": "BLOCKED",
+    "clientAndGlobalQuotaPersistenceAfterRestart": "BLOCKED"
+  },
+  "recoveredEngineering": [
+    "Absolute probe entry point and SQLite alias configuration",
+    "Bounded readiness checks for activation and restoration",
+    "Immediate activation version/deployment receipts",
+    "Recorded quota response distributions",
+    "Post-restoration diagnostic removal and checkpoint checks"
+  ],
+  "engineeringLimitation": "Recovered harness is syntax-checked only. Its deploy-plus-REST activation and initial instance-stability behavior require examination against the protected failure receipt before another hosted run.",
+  "requiredNextAction": "Owner restores GitHub sign-in in the existing Codespace browser session; then inspect protected hosted-acceptance.json and scoped processes before any further test or code activation.",
+  "changesToInfrastructure": 0,
+  "blockchainTransactions": 0,
+  "vercelDeployments": 0,
+  "shareLinksCreated": 0
+}
