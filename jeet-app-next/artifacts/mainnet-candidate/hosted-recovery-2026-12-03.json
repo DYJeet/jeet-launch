@@ -1,0 +1,66 @@
+{
+  "endpoint": "https://jeet-launch-shared-mainnet-read-preview.victorriccardi24.workers.dev",
+  "requests": 82,
+  "checks": [
+    "Authenticated account and separate Mainnet SQLite namespace",
+    "61 independent concurrent HTTP requests share a 60-request client allowance",
+    "Forced object restart retains marker, cursor, empty history, and client/global quotas",
+    "Normal Worker restored and all temporary diagnostic operations removed",
+    "Devnet Worker unchanged and Mainnet namespace preserved"
+  ],
+  "solanaRequests": 0,
+  "vercelChanges": 0,
+  "syntheticHistoryEventsInserted": 0,
+  "priorEvidenceArchived": true,
+  "namespaceId": "8992448fab4f44159f6a3f84d9bf5775",
+  "reusedChecks": [
+    "Authenticated account and separate Mainnet SQLite namespace",
+    "Authentication, network/program isolation, bounded operation surface and request bodies",
+    "Normal Worker restored and all temporary diagnostic operations removed",
+    "Devnet Worker unchanged and Mainnet namespace preserved"
+  ],
+  "priorReceiptSha256": "10eef0a4c0162ffcbb14cd815166f0b4a618625741f0056f7413144358a6a990",
+  "historyScope": "Empty fixture-program history only; no deployed JeeT Mainnet program acceptance",
+  "activations": [
+    {
+      "label": "recovery-probe-deploy",
+      "versionId": "34243428-72e0-4302-8ce9-f8938aaeda21",
+      "deploymentId": "0e0b8344-d574-4d32-9c70-849063fc099c",
+      "mode": "immediate"
+    },
+    {
+      "label": "normal-worker-restored",
+      "versionId": "6d48a5c4-983c-47d5-80fb-e4849315c784",
+      "deploymentId": "0a4b4177-8f37-4f06-a3c8-07b954d9b24a",
+      "mode": "immediate"
+    }
+  ],
+  "quotaOutcomes": {
+    "httpStatusCounts": {
+      "200": 61
+    },
+    "admitted": 60,
+    "denied": 1
+  },
+  "restart": {
+    "instanceChanged": true,
+    "markerRecovered": true,
+    "globalReadBefore": [
+      {
+        "window": 1796333760000,
+        "count": 60
+      }
+    ],
+    "globalReadAfter": [
+      {
+        "window": 1796333760000,
+        "count": 60
+      }
+    ],
+    "clientAllowanceStillExhausted": true,
+    "databaseBytes": 114688
+  },
+  "normalWorkerRestored": true,
+  "normalWorkerHealthy": true,
+  "status": "PASS"
+}

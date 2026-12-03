@@ -12,6 +12,7 @@ The owner elected not to commission an independent audit. Internal validation is
 | Persistent quota fuzz | PASS, 6,000 admissions attempted | Actual SQLite limiter against a separate ledger; read/write/upload/day scopes, clock rollback, repeated database reopen |
 | Existing Mainnet identity/read-preview regressions | PASS, 9 tests | Offline profile, origin/network restrictions, byte/authority verification, owner proofs and deployment preflight |
 | Mainnet read-profile application build | PASS | Local production-style build with public fixture identity and patched dependencies; no deployment |
+| Hosted restart and client/shared-state retention | PASS | Actual isolated Cloudflare Worker; reused prior authentication/request tests; 82 new HTTP requests; final normal version restored |
 | Installed hosted Preview | READY | Existing deployment metadata only; no page/protection access, share link or new deployment |
 
 The economic fuzz runs TypeScript client arithmetic, not Rust instructions. Workerd is local, not proof of hosted recovery. Preserve the existing signed local-validator migration/containment evidence and genuine Devnet receipts; neither proves a final owner-identity Mainnet lifecycle.
@@ -26,7 +27,7 @@ Advisories: [ws](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), [cross-spaw
 
 ## Remaining material risks and dependencies
 
-- Original Codespace access requires GitHub sign-in before reading its protected latest receipt, running unfinished hosted restart/shared-limit checks or verifying current normal Worker health. Preserve its dirty original checkout and existing credentials. Do not start fresh authentication in the previously restricted Work environment.
+- Codespace access was recovered. Hosted forced restart, client ceiling and quota persistence passed; normal Worker restoration and unchanged Devnet resources were verified. See [hosted receipt](../artifacts/mainnet-candidate/hosted-recovery-2026-12-03.json). The independent 240-request global ceiling check is prepared separately, without another Worker deployment. Preserve the dirty original checkout and credentials.
 - The current program identity is a public test fixture. Four distinct owner-controlled public role addresses and treasury-control proof are needed for the exact final executable and ceremony. Keep all private keys on owner-controlled hardware; use the existing consolidated Chromebook procedure.
 - Final owner-identity native/program adversarial and migration replay, two matching executable builds, fresh Raydium dependency byte/config verification, exact loader-message fee pricing and finalized deployment read-back remain required. This runtime has Node and Python but no discovered Rust/SBF builder or validator; retained historical program tests are not fresh final-build results.
 - Genuine Phantom connection/rejection passed previously. Approval, submission, finalized settlement and balance acceptance remain pending a separately authorized bounded Devnet test. Native iPhone acceptance is not established. Limit the first pilot to the verified desktop client.

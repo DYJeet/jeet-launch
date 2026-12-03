@@ -141,18 +141,26 @@ try:
     assert space['use_sqlite'] and space['id'] != DEVNET_STORAGE
     report['namespaceId'] = space['id']
     check('Authenticated account and separate Mainnet SQLite namespace')
-    for auth in [False, 'invalid']:
-        report['requests'] += 1
-        assert raw('checkpoint', [NAMESPACE, 'launch-activations-v1'], auth=auth)[0] == 401
-    for operation, args in [('checkpoint', [DEVNET, 'launch-activations-v1']),
-                            ('checkpoint', [NAMESPACE.replace(PROGRAM, DEVNET.split(':')[1]), 'launch-activations-v1']),
-                            ('exec', ['DROP TABLE launches'])]:
-        report['requests'] += 1
-        assert raw(operation, args)[0] == 400
-    report['requests'] += 2
-    assert raw('checkpoint', [NAMESPACE, 'launch-activations-v1'], method='GET')[0] == 404
-    assert raw('checkpoint', [], oversized=True)[0] == 413
-    check('Authentication, network/program isolation, bounded operation surface and request bodies')
+    if '--recovery-only' in sys.argv[3:]:
+        prior_receipt = json.loads((archive / 'hosted-acceptance.json').read_text())
+        assert prior_receipt['endpoint'] == URL and prior_receipt['namespaceId'] == report['namespaceId']
+        assert 'Authentication, network/program isolation, bounded operation surface and request bodies' in prior_receipt['checks']
+        assert prior_receipt.get('normalWorkerHealthy') is True
+        report['reusedChecks'] = prior_receipt['checks']
+        report['priorReceiptSha256'] = hashlib.sha256((archive / 'hosted-acceptance.json').read_bytes()).hexdigest()
+    else:
+        for auth in [False, 'invalid']:
+            report['requests'] += 1
+            assert raw('checkpoint', [NAMESPACE, 'launch-activations-v1'], auth=auth)[0] == 401
+        for operation, args in [('checkpoint', [DEVNET, 'launch-activations-v1']),
+                                ('checkpoint', [NAMESPACE.replace(PROGRAM, DEVNET.split(':')[1]), 'launch-activations-v1']),
+                                ('exec', ['DROP TABLE launches'])]:
+            report['requests'] += 1
+            assert raw(operation, args)[0] == 400
+        report['requests'] += 2
+        assert raw('checkpoint', [NAMESPACE, 'launch-activations-v1'], method='GET')[0] == 404
+        assert raw('checkpoint', [], oversized=True)[0] == 413
+        check('Authentication, network/program isolation, bounded operation surface and request bodies')
     cursor = call('checkpoint', [NAMESPACE, 'launch-activations-v1'])
     history = call('historySnapshot', [NAMESPACE, PROGRAM + ':curve'])
     assert history['events'] == [], 'Fixture must not contain fabricated historical events'
