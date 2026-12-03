@@ -22,3 +22,15 @@ export function dedicatedSigner(value: string) {
   if (isOffCurveAddress(signer)) throw Error('A dedicated Mainnet Ed25519 signer is required.');
   return signer;
 }
+
+// The read-preview must keep its existing isolated namespace, but its synthetic
+// program identity must never become an owner-controlled deployment identity.
+const READ_PREVIEW_FIXTURE = '5PeRukdBmgnWVXvpz9cP1kxcQfDd4mF7h1h2xDb7To4Y';
+export function finalMainnetAddress(value: string) {
+  const key = dedicatedAddress(value);
+  if (key === READ_PREVIEW_FIXTURE) throw Error('The read-preview fixture is not a final Mainnet identity.');
+  return key;
+}
+export function finalMainnetSigner(value: string) {
+  return dedicatedSigner(finalMainnetAddress(value));
+}

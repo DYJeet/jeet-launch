@@ -60,7 +60,9 @@ function link(value: unknown) {
     throw Error("Social and website links must use HTTPS without credentials.");
   return url.toString();
 }
-export async function createLocalLaunchAssets(value: unknown, origin: string, network: "local" | "devnet" = "local") {
+export async function createLocalLaunchAssets(value: unknown, origin: string, network: "local" | "devnet" | "mainnet" = "local") {
+  if (!["local", "devnet", "mainnet"].includes(network))
+    throw Error("Unsupported metadata network.");
   if (!value || typeof value !== "object")
     throw Error("Metadata object required.");
   const v = value as Record<string, unknown>;
@@ -86,8 +88,8 @@ export async function createLocalLaunchAssets(value: unknown, origin: string, ne
       (network === "local" ? parsed.protocol !== "http:" || parsed.hostname !== "127.0.0.1" : parsed.protocol !== "https:"))
     throw Error("Metadata requires the configured test-network application origin.");
   const provider = process.env.JEET_METADATA_STORAGE ?? "local-workspace";
-  if (network === "devnet" && provider !== "pinata")
-    throw Error("Devnet creation requires public IPFS metadata storage; local workspace URLs are not usable.");
+  if (network !== "local" && provider !== "pinata")
+    throw Error(`${network === "mainnet" ? "Mainnet" : "Devnet"} creation requires public IPFS metadata storage; local workspace URLs are not usable.`);
   if (
     v.imageBase64.length > Math.ceil(MAX_LOGO_BYTES / 3) * 4 ||
     !/^[A-Za-z0-9+/]+={0,2}$/.test(v.imageBase64)

@@ -1,0 +1,16 @@
+{
+  "endpoint": "https://jeet-launch-shared-mainnet-read-preview.victorriccardi24.workers.dev",
+  "solanaRequests": 0,
+  "deployments": 0,
+  "requests": 241,
+  "distinctClients": 241,
+  "mutationRetries": 0,
+  "window": 1796334780000,
+  "sameWindow": true,
+  "httpStatusCounts": {
+    "200": 241
+  },
+  "admitted": 240,
+  "denied": 1,
+  "status": "PASS"
+}

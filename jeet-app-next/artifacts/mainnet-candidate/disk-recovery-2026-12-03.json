@@ -1,0 +1,61 @@
+{
+  "beforeFree": 315072512,
+  "beforeRepository": {
+    "status": "447a71465ef90cf4f5862155a46e0dd49b371d8567cbcbc0439d148f091c53f3",
+    "diff": "9125e12db0083ad31e8df0055f61b0fbc549d7ff9427571c306ec9050411c6a7",
+    "staged": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worktrees": "304a41aa1f963b106ebdda170e958efa3930c4025b09529404b751c7f7175075"
+  },
+  "movedCaches": [
+    {
+      "source": "/home/codespace/.cache/solana",
+      "destination": "/tmp/jeet-regenerable-cache-relocation-20261203/0-solana",
+      "manifestSha256": "ea3f5310675443fb4acf1b9d3d18ccf8b7bfb22677572106fa395977ee210076",
+      "entries": 7730
+    },
+    {
+      "source": "/home/codespace/.cache/copilot/pkg",
+      "destination": "/tmp/jeet-regenerable-cache-relocation-20261203/1-pkg",
+      "manifestSha256": "a9eef33ba9326a334fa1e74db978b793f752bae38182db5a7b49ec0e42c8357c",
+      "entries": 1298
+    },
+    {
+      "source": "/home/codespace/.npm/_cacache",
+      "destination": "/tmp/jeet-regenerable-cache-relocation-20261203/2-_cacache",
+      "manifestSha256": "8abe690140ebc51906c6b72df609065536363699afe5997b2bfd67ee5754fa9d",
+      "entries": 2162
+    },
+    {
+      "source": "/home/codespace/.cargo/registry",
+      "destination": "/tmp/jeet-regenerable-cache-relocation-20261203/3-registry",
+      "manifestSha256": "9b089d84ea1a8d96e20780d2d3fe159ff864cb8f00b4cc6d2a5cca081a61650b",
+      "entries": 32719
+    }
+  ],
+  "uniqueSourceOrLedgerRemoved": false,
+  "programExecutablesRemoved": false,
+  "afterFree": 5628760064,
+  "recoveredBytes": 5313687552,
+  "status": "PASS",
+  "gitConnectivityStatus": "PASS",
+  "currentFilesystems": {
+    "/workspaces": {
+      "freeBytes": 5628760064,
+      "totalBytes": 33636024320
+    },
+    "/tmp": {
+      "freeBytes": 31651946496,
+      "totalBytes": 47235026944
+    },
+    "/home/codespace": {
+      "freeBytes": 5628760064,
+      "totalBytes": 33636024320
+    }
+  },
+  "afterRepository": {
+    "status": "447a71465ef90cf4f5862155a46e0dd49b371d8567cbcbc0439d148f091c53f3",
+    "diff": "9125e12db0083ad31e8df0055f61b0fbc549d7ff9427571c306ec9050411c6a7",
+    "staged": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worktrees": "304a41aa1f963b106ebdda170e958efa3930c4025b09529404b751c7f7175075"
+  }
+}

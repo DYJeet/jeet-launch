@@ -119,3 +119,21 @@ test('new-deployment preflight rejects occupied loader state or an invalid syste
   values[4] = { ...payer, data: ['AQ==', 'base64'] };
   await assert.rejects(checkNewDeploymentAccounts(rpc, identities), /wallet has unexpected/);
 });
+
+
+test('read-preview fixture stays readable but cannot be used by the final deployment ceremony or verifier', async () => {
+  const { generateKeyPairSigner } = await import('@solana/kit');
+  const { dedicatedSigner, finalMainnetSigner } = await import('../src/lib/mainnet-identity.ts');
+  const { makeCeremony } = await import('./readiness/mainnet-identities.mjs');
+  const fixture = '5PeRukdBmgnWVXvpz9cP1kxcQfDd4mF7h1h2xDb7To4Y';
+  assert.equal(dedicatedSigner(fixture), fixture, 'existing read backend must remain valid');
+  assert.throws(() => finalMainnetSigner(fixture), /read-preview fixture/);
+  const signers = await Promise.all(Array.from({length:4}, () => generateKeyPairSigner()));
+  const keys = signers.map(signer => signer.address);
+  for (let role=0; role<4; role++) {
+    const substituted = [...keys]; substituted[role]=fixture;
+    assert.throws(() => makeCeremony('a'.repeat(40),substituted), /read-preview fixture/);
+  }
+  await assert.rejects(verify({},'/must-not-read.so','a'.repeat(64),fixture,keys[0]), /read-preview fixture/);
+  await assert.rejects(verify({},'/must-not-read.so','a'.repeat(64),keys[0],fixture), /read-preview fixture/);
+});

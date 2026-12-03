@@ -1,0 +1,71 @@
+{
+  "scanner": "cargo-audit 0.23.0",
+  "unfilteredVulnerabilities": 1,
+  "sbfTarget": "bpf",
+  "sbfVulnerabilities": 0,
+  "unfilteredAdvisories": [
+    {
+      "id": "RUSTSEC-2026-0620",
+      "package": "curve25519-dalek",
+      "version": "4.1.3",
+      "title": "Scalar Multiplication Arithmetic Bug in AVX-512 Backend",
+      "versions": {
+        "patched": [
+          ">=5.1.0"
+        ],
+        "unaffected": [
+          "<1.1.0"
+        ]
+      }
+    }
+  ],
+  "warnings": {
+    "unmaintained": [
+      {
+        "package": "bincode",
+        "version": "1.3.3",
+        "id": "RUSTSEC-2025-0141"
+      },
+      {
+        "package": "libsecp256k1",
+        "version": "0.6.0",
+        "id": "RUSTSEC-2025-0161"
+      }
+    ],
+    "unsound": [
+      {
+        "package": "rand",
+        "version": "0.7.3",
+        "id": "RUSTSEC-2026-0097"
+      }
+    ]
+  },
+  "serialBackendCompilerFingerprints": [
+    {
+      "crateFingerprint": "jeet-launch-custody-068569509429d1f4",
+      "rustflags": [
+        "--cfg",
+        "curve25519_dalek_backend=\"serial\""
+      ]
+    },
+    {
+      "crateFingerprint": "curve25519-dalek-e400ea4e3df20289",
+      "rustflags": [
+        "--cfg",
+        "curve25519_dalek_backend=\"serial\""
+      ]
+    }
+  ],
+  "nativeTestsPassed": 20,
+  "randLogFeatureEnabled": false,
+  "auditFindingsSuppressed": false,
+  "cargoConfigSha256": "2e486687203ebb8e4fb41c868dd952c7d66af2e8cd014edb70fb136694507a66",
+  "lockSha256": "2751870eea1ae2d9d6accbd41c10eeca309400f22a67401047a8eda1c7042301",
+  "database": {
+    "advisory-count": 1597,
+    "last-commit": null,
+    "last-updated": null
+  },
+  "blockchainTransactions": 0,
+  "spending": 0
+}

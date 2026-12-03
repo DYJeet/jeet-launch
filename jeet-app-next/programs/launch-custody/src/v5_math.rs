@@ -148,4 +148,75 @@ mod tests {
         assert_eq!(floor_sum(0, 1, 1, 1).unwrap(), 0);
         assert!(floor_sum(u128::MAX, 1, u128::MAX, 0).is_err());
     }
+    #[test]
+    fn seeded_mixed_trades_conserve_native_reserves_and_fee_custody() {
+        // Test-only PRNG, explicit marginal oracle, actual Pricing/fee_parts.
+        let mut operations = 0;
+        for seed in [6535u64, 0xdeadbeef, u64::MAX, 1] {
+            let mut state = seed;
+            let mut random = |max: u64| {
+                state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+                (state >> 32) % max
+            };
+            for _ in 0..40 {
+                let lots = 2 + random(127);
+                let quantum = 10u64.pow(random(10) as u32);
+                let start = 101 + random(100000);
+                let end = start + random(200000);
+                let pricing = Pricing { inventory: lots * quantum, quantum, start, end };
+                let mut oracle = vec![0u64];
+                for k in 0..lots {
+                    oracle.push(oracle.last().unwrap() + start + ((end - start) * k + lots - 2) / (lots - 1));
+                }
+                let (mut sold, mut reserve, mut platform, mut creator) = (0u64, 0u64, 0u64, 0u64);
+                let (mut paid, mut redeemed) = (0u64, 0u64);
+                for _ in 0..100 {
+                    let sell = sold == lots || (sold > 0 && random(2) == 0);
+                    let amount = 1 + random(if sell { sold } else { lots - sold });
+                    let next = if sell { sold - amount } else { sold + amount };
+                    let raw = pricing.raw(sold * quantum, amount * quantum, sell).unwrap();
+                    let expected = if sell { oracle[sold as usize] - oracle[next as usize] }
+                        else { oracle[next as usize] - oracle[sold as usize] };
+                    assert_eq!(raw, expected);
+                    let (p, c) = super::super::market::fee_parts(raw, platform, creator).unwrap();
+                    assert_eq!(p + c, (raw + 99) / 100);
+                    if sell { reserve -= raw; redeemed += raw - p - c; }
+                    else { reserve += raw; paid += raw + p + c; }
+                    platform += p; creator += c; sold = next;
+                    assert_eq!(reserve, oracle[sold as usize]);
+                    assert_eq!(reserve, pricing.potential(sold * quantum).unwrap());
+                    assert_eq!(paid, redeemed + reserve + platform + creator);
+                    assert_eq!(platform, (13 * (platform + creator) + 19) / 20);
+                    operations += 1;
+                }
+                if sold > 0 {
+                    let raw = pricing.raw(sold * quantum, sold * quantum, true).unwrap();
+                    assert_eq!(raw, reserve);
+                    let (p, c) = super::super::market::fee_parts(raw, platform, creator).unwrap();
+                    redeemed += raw - p - c; platform += p; creator += c; reserve -= raw;
+                }
+                assert_eq!(reserve, 0);
+                assert_eq!(paid - redeemed, platform + creator);
+            }
+        }
+        assert_eq!(operations, 16000);
+    }
+
+    #[cfg(feature = "mainnet")]
+    #[test]
+    fn malformed_mainnet_instruction_fuzz_never_panics_or_accepts_missing_accounts() {
+        let mut state = 6535u64;
+        for length in 0..300 {
+            for _ in 0..32 {
+                let input: Vec<u8> = (0..length).map(|_| {
+                    state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
+                    (state >> 32) as u8
+                }).collect();
+                let result = std::panic::catch_unwind(|| crate::process_instruction(&crate::id(), &[], &input));
+                assert!(result.is_ok(), "entrypoint panicked at length {length}");
+                assert!(result.unwrap().is_err(), "missing accounts were accepted");
+            }
+        }
+    }
+
 }

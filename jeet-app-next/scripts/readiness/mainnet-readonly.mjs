@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { address, getAddressDecoder, getAddressEncoder, getProgramDerivedAddress } from '@solana/kit';
 import { MAINNET_GENESIS } from '../../src/lib/wallet-environment.ts';
-import { dedicatedAddress, dedicatedSigner, SYSTEM, TREASURY } from '../../src/lib/mainnet-identity.ts';
+import { finalMainnetAddress, finalMainnetSigner, SYSTEM, TREASURY } from '../../src/lib/mainnet-identity.ts';
 import { verifyCeremony } from './mainnet-identities.mjs';
 import { createServerWalletRpc } from '../../src/lib/wallet-rpc-server.ts';
 
@@ -67,8 +67,8 @@ async function quote(rpc, binaryLength, capacity) {
 export async function verify(rpc, artifact, expectedHash, program, authority) {
   assert.match(expectedHash, /^[a-f0-9]{64}$/);
   assert(!PREVIEW_ARTIFACTS.has(expectedHash), 'A fixture or Devnet artifact is not a Mainnet candidate.');
-  dedicatedAddress(program);
-  dedicatedAddress(authority);
+  finalMainnetAddress(program);
+  finalMainnetAddress(authority);
   assert(authority !== program, 'Use a dedicated explicit upgrade authority.');
   const bytes = await readFile(artifact);
   assert(bytes.length > PROGRAMDATA_HEADER && bytes.length <= maxCapacity);
@@ -143,7 +143,7 @@ export async function dependencies(rpc) {
 
 export async function checkNewDeploymentAccounts(rpc, addresses) {
   const { program, containmentAuthority, deploymentPayer, initialUpgradeAuthority, treasury } = addresses;
-  const signers = [program, containmentAuthority, deploymentPayer, initialUpgradeAuthority].map(dedicatedSigner);
+  const signers = [program, containmentAuthority, deploymentPayer, initialUpgradeAuthority].map(finalMainnetSigner);
   assert.equal(new Set(signers).size, signers.length, 'Duplicate Mainnet signer roles.');
   assert.equal(treasury, TREASURY, 'Treasury differs from the approved beneficiary.');
   const [[programData], [control]] = await Promise.all([
@@ -168,7 +168,7 @@ export async function checkNewDeploymentAccounts(rpc, addresses) {
 }
 
 async function verifyReleaseControl(rpc, program, mode) {
-  dedicatedAddress(program);
+  finalMainnetAddress(program);
   assert(/^[012]$/.test(mode), 'Expected release mode 0, 1 or 2.');
   const [control, bump] = await getProgramDerivedAddress({ programAddress: program, seeds: ['release-control'] });
   const result = await rpc.getAccountInfo(control, { ...final, encoding: 'base64' }).send(timeout());

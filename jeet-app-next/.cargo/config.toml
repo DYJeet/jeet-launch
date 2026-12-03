@@ -1,0 +1,4 @@
+# RUSTSEC-2026-0620: never select the AVX-512 curve25519 backend in host tooling.
+# The Solana SBF target has no AVX-512 backend; host verification uses serial.
+[target.'cfg(not(target_os = "solana"))']
+rustflags = ['--cfg', 'curve25519_dalek_backend="serial"']

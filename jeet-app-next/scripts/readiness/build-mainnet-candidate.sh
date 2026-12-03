@@ -7,6 +7,15 @@ cd "$(dirname "$0")/../.."
 : "${JEET_MAINNET_CONTAINMENT_AUTHORITY:?Set the intended public containment authority}"
 : "${1:?Provide an unused output directory}"
 
+# Ambient compiler overrides can bypass the reviewed host-backend policy or
+# alter the executable independently of the checked-in reproducibility inputs.
+for name in RUSTFLAGS CARGO_ENCODED_RUSTFLAGS CARGO_BUILD_RUSTFLAGS; do
+  if [[ -n "${!name:-}" ]]; then
+    echo 'Unset ambient Rust compiler flags before the reproducible build.' >&2
+    exit 1
+  fi
+done
+
 output="$1"
 source_commit="$(git rev-parse HEAD)"
 if [[ -n "$(git status --porcelain --untracked-files=all -- .)" ]]; then

@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { getAddressEncoder, getBase58Encoder, getOffchainMessageV1Encoder } from '@solana/kit';
 import { MAINNET_GENESIS } from '../../src/lib/wallet-environment.ts';
 
-import { dedicatedSigner, TREASURY } from '../../src/lib/mainnet-identity.ts';
+import { finalMainnetSigner, TREASURY } from '../../src/lib/mainnet-identity.ts';
 
 const roles = ['program', 'containmentAuthority', 'deploymentPayer', 'initialUpgradeAuthority', 'treasury'];
 const ttl = 24 * 60 * 60 * 1000;
@@ -13,7 +13,7 @@ const utf8 = new TextEncoder();
 const ed25519Spki = Buffer.from('302a300506032b6570032100', 'hex');
 
 function identities(entries) {
-  const signers = entries.map(dedicatedSigner);
+  const signers = entries.map(finalMainnetSigner);
   assert.equal(new Set(signers).size, signers.length, 'Mainnet signer roles require distinct addresses.');
   return Object.fromEntries(roles.map((role, i) => [role, i === 4 ? TREASURY : signers[i]]));
 }

@@ -1,0 +1,26 @@
+{
+  "network": "mainnet",
+  "checkedAt": "2026-12-03T22:04:33.105Z",
+  "kind": "external dependency snapshot",
+  "observedSlot": "477131973",
+  "raydium": {
+    "program": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+    "config": "D4FPEruKEHrG5TenZ2mpDGEfu1iUvTiqBxvpU8HLBvC2",
+    "feeRecipient": "DNXgeM9EiiaAbaWvwjHj9fQQLAX5ZsfHyvmYUNRAdNC8",
+    "programData": "DMawCQzbgNTmbzaESc7o6pvL1KAeetY8zA7jNpzntHhU",
+    "deployedSlot": "463522946",
+    "programDataPayloadSha256": "c383e1c5b1f578f3d1bf42f12360fca67225b9adda0f3b6c293ad0d6b966818d",
+    "matchesLocallyReplayedPayload": true,
+    "upgradeAuthority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
+    "createPoolDisabled": false,
+    "tradeFeeUnitsPerMillion": "2500",
+    "currentCreatePoolFeeLamports": "150000000",
+    "binaryCompatibilityProven": false
+  },
+  "metadataProgram": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+  "treasury": {
+    "address": "HVx69FZYW1bBkyK3RaVLNhhAPETZK9tA7E3CrHjrJ1wP",
+    "accountPresent": false,
+    "signerControlProven": false
+  }
+}

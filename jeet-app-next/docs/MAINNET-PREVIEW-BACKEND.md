@@ -45,3 +45,5 @@ December 3 local workerd acceptance of the exact recovery wrapper passed 61 conc
 The existing Vercel deployment `dpl_CfW1Z5UkRVZ84wHd99UzJDDqsFzu` is READY (metadata reconfirmed December 3). Temporary sharing, protection bypass and new deployments are prohibited. Actual protected frontend acceptance remains blocked. Genuine nonempty JeeT Mainnet history requires a separately approved final program deployment; no synthetic trades may be inserted to satisfy that acceptance.
 
 See [internal validation evidence](MAINNET-INTERNAL-VALIDATION.md) for exact local test scope and remaining release restrictions.
+
+The normal-code global read ceiling subsequently passed with 240 admissions and one denial across 241 distinct clients in a fresh minute. No request mutation was retried and no additional Worker deployment occurred. See [global quota evidence](../artifacts/mainnet-candidate/hosted-global-quota-2026-12-03.json).
