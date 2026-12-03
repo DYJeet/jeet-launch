@@ -1,0 +1,20 @@
+(node:37) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/src/lib/v5-pricing.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ seeded production-pricing fuzz conserves reserves and lifetime fee custody across mixed trades (125.969695ms)
+✔ pricing rejects malformed supply, fractional lots, exhausted inventory, and overflow before submission (0.602687ms)
+✔ exact recovery wrapper preserves SQLite quotas and marker through abort and removes diagnostics on restoration (6669.932976ms)
+(node:39) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/src/lib/shared-backend.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ seeded quota fuzz matches an independent ledger across scopes, clock rollback and repeated database reopen (315.536486ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7646.131822

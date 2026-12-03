@@ -1,6 +1,6 @@
 # Protected Mainnet read-preview backend
 
-Prepared from `cc445fc91e43242fb381fe073e49bc373d1c1a81`. No hosted backend has been provisioned by this preparation.
+Prepared from `cc445fc91e43242fb381fe073e49bc373d1c1a81`; subsequently provisioned and integrated. This procedure is retained for recovery, not authorization to create duplicates. Current evidence below supersedes the original provisioning notes.
 
 ## Deployment boundary
 
@@ -36,16 +36,12 @@ The fixture is not the owner's final Mainnet identity. Do not bind the final rel
 
 ## Current evidence and blocker
 
-The new configuration passed the existing workerd persistence/isolation test with its exact compatibility flags, SQLite migration, program binding and object bindings:
+The Mainnet read-preview Worker is deployed at `https://jeet-launch-shared-mainnet-read-preview.victorriccardi24.workers.dev`, with separate SQLite namespace `8992448fab4f44159f6a3f84d9bf5775`. A dedicated server-only credential is installed in the Worker and the isolated Vercel Preview environment. Owner account-scoped Workers Free dashboard evidence resolved plan eligibility before provisioning. Do not request new plan evidence merely because the subscriptions API lacked scope.
 
-```sh
-JEET_MAINNET_WORKER_CONFIG=workers/shared-devnet/wrangler.mainnet-read-preview.jsonc node --test scripts/test-mainnet-worker.mjs
-```
+Earlier hosted authentication, SQLite isolation, network/program isolation and request validation passed. The normal Worker previously returned checkpoint HTTP 200 and rejected diagnostic operations with HTTP 400. Current health and the latest protected failure receipt require access to the original Codespace, which currently redirects to GitHub sign-in. No new Cloudflare authentication attempt was made from the restricted Work shell.
 
-One test passed, covering missing identity, invalid authentication, Devnet rejection, checkpoint persistence across local runtime disposal/restart, and refusal to rebind persisted state to another program. This used local storage only and no Solana requests.
+December 3 local workerd acceptance of the exact recovery wrapper passed 61 concurrent HTTP requests (60 admissions, one denial), forced object abort, marker and SQLite quota recovery, and diagnostic removal after normal-code restoration. This is local evidence only. The hosted harness now stages with `wrangler versions upload`, then performs exactly one immediate activation of that version. It archives earlier receipts/logs and bounds readiness checks. Do not retry mutating quota admissions after ambiguous responses. Inspect existing processes and protected receipts before running it again.
 
-The original Codespace `symmetrical-adventure-544vrwjwxppcv7wx` has been recovered. Wrangler 4.165.0 successfully refreshed its existing mode-0600 OAuth session, without exposing or transferring credential values or starting a new device authorization. Authenticated API reads confirmed account `060a9dcc510ac73c02bc9915bd946e36`, only the existing Devnet Worker, and its original SQLite namespace. The new read-preview Worker name is unused. The unauthenticated device verification page returned 403, but existing-session refresh and account/resource API access succeeded.
+The existing Vercel deployment `dpl_CfW1Z5UkRVZ84wHd99UzJDDqsFzu` is READY (metadata reconfirmed December 3). Temporary sharing, protection bypass and new deployments are prohibited. Actual protected frontend acceptance remains blocked. Genuine nonempty JeeT Mainnet history requires a separately approved final program deployment; no synthetic trades may be inserted to satisfy that acceptance.
 
-The current subscription API returned HTTP 403, code `10000`, `Authentication error`. Worker account settings report default usage model `standard`, which does not establish Free-plan eligibility. Provisioning stopped pending current account-scoped Workers Free-plan evidence from the owner. No Cloudflare resources, backend tokens, Vercel variables or hosted deployments changed. Do not request broader credentials just to work around this missing evidence.
-
-A separate sparse checkout at `/tmp/jeet-mainnet-read-recovery-5e60f88` preserved the original dirty `main` checkout. Wrangler `deploy --dry-run` passed using the exact read-preview profile from checkpoint `5e60f88`; the generated Worker is 119,672 bytes with SHA-256 `2c063f28157a023aa5fb71eafbd0671ee26c899537acbd41b6fbb4e5508210b7`. This is local packaging evidence, not a hosted deployment or persistence acceptance. Existing local workerd evidence remains valid. The next step is current Free-plan confirmation, then the already-authorized isolated provisioning and hosted acceptance.
+See [internal validation evidence](MAINNET-INTERNAL-VALIDATION.md) for exact local test scope and remaining release restrictions.

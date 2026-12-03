@@ -6,6 +6,8 @@ Worker in finally. Only its fixed disposable marker and read quotas are written.
 No synthetic trades or launches are inserted into historical index streams.
 """
 import concurrent.futures
+import datetime
+import shutil
 import collections
 import hashlib
 import json
@@ -13,6 +15,7 @@ import os
 import pathlib
 import re
 import secrets
+import signal
 import subprocess
 import sys
 import time
@@ -45,18 +48,20 @@ report = {'endpoint': URL, 'requests': 0, 'checks': [], 'solanaRequests': 0,
 def run_cli(args, label):
     # This isolated restart test must exercise the code just deployed, rather
     # than a prior active object deferred for Cloudflare's default 300 seconds.
-    if args[0] == 'deploy':
-        args = [*args, '--durable-objects-code-update-mode', 'immediate']
+    activating = args[0] == 'deploy'
+    if activating:
+        # Upload only: wrangler deploy followed by REST would activate twice.
+        args = ['versions', 'upload', *args[1:]]
     result = subprocess.run(['node', str(cli), *args], cwd=app,
                             env=dict(os.environ, WRANGLER_SEND_METRICS='false'),
                             text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     (private / (label + '.log')).write_text(result.stdout.replace(TOKEN, '[REDACTED]'))
     assert result.returncode == 0, label + ' failed; inspect protected log'
-    if args[0] == 'deploy':
-        match = re.search(r'Current Version ID: ([a-f0-9-]{36})', result.stdout)
+    if activating:
+        match = re.search(r'(?:Worker |Current )?Version ID:\s*([a-f0-9-]{36})', result.stdout)
         assert match, 'Missing uploaded Worker version ID'
-        # Verify the scoped deployment through Cloudflare's documented REST
-        # activation path; this changes neither code nor any other Worker.
+        # Exactly one activation, pinned to the newly uploaded version.
+        # The strategy is write-only in Cloudflare's deployment API.
         auth = tomllib.loads((pathlib.Path.home() / '.config/.wrangler/config/default.toml').read_text())['oauth_token']
         req = urllib.request.Request(
             'https://api.cloudflare.com/client/v4/accounts/' + ACCOUNT + '/workers/scripts/' + WORKER + '/deployments',
@@ -112,6 +117,19 @@ def check(label):
     print('PASS', label, flush=True)
 
 
+# A failed/interrupted prior run is evidence, never overwrite its only copy.
+archive = private / 'acceptance-archive' / datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+archive.mkdir(parents=True, mode=0o700)
+for previous in ['hosted-acceptance.json', 'recovery-probe-deploy.log', 'normal-worker-restored.log', 'whoami-acceptance.log']:
+    if (private / previous).exists():
+        shutil.copy2(private / previous, archive / previous)
+report['priorEvidenceArchived'] = True
+def interrupted(_signum, _frame):
+    # A graceful termination must enter finally and must never emit PASS.
+    raise InterruptedError('Hosted acceptance interrupted; restoration required')
+
+
+signal.signal(signal.SIGTERM, interrupted)
 probe_attempted = False
 try:
     assert ACCOUNT in run_cli(['whoami'], 'whoami-acceptance')
@@ -159,9 +177,23 @@ try:
         time.sleep(1)
     else:
         raise AssertionError('Recovery probe did not activate within the bounded readiness check')
-    time.sleep(2)
-    stable = call('__jeet_probe_state', [])
-    assert stable['instance'] == state['instance'], 'Probe instance changed before quota acceptance'
+    # Readiness may overlap a runtime reset. Require consecutive stable reads;
+    # never replay a quota mutation to hide an ambiguous response.
+    stable_reads = 0
+    for attempt in range(12):
+        time.sleep(1)
+        report['requests'] += 1
+        status, stable = raw('__jeet_probe_state', [])
+        if status == 200 and isinstance(stable, dict) and 'instance' in stable:
+            stable_reads = stable_reads + 1 if stable['instance'] == state['instance'] else 0
+            state = stable
+            if stable_reads >= 2:
+                break
+        else:
+            assert status == 503, 'Unexpected probe stabilization response: ' + str(status)
+            stable_reads = 0
+    else:
+        raise AssertionError('Probe did not stabilize within the bounded readiness check')
     nonce = secrets.token_hex(32)
     assert call('__jeet_probe_seed', [nonce]) is True
     remaining = 60 - time.time() % 60
@@ -205,7 +237,7 @@ try:
     check('Forced object restart retains marker, cursor, empty history, and client/global quotas')
     assert call('__jeet_probe_clear', []) is True
     assert call('__jeet_probe_state', [])['marker'] is None
-except Exception as error:
+except (Exception, KeyboardInterrupt) as error:
     report['error'] = type(error).__name__ + ': ' + str(error).replace(TOKEN, '[REDACTED]')[:400]
 finally:
     try:

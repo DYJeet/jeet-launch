@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "9edfa0ef3602ab1d328fdb8f2ac17fcc58d80d7b",
+  "independentAuditRequired": false,
+  "independentAuditPerformed": false,
+  "securityGuarantee": false,
+  "changes": {
+    "ws": {
+      "app": "8.22.0 -> 8.23.1",
+      "workerTooling": "8.21.0 -> 8.23.1",
+      "advisory": "GHSA-37g9-w4hg-h9qr"
+    },
+    "cross-spawn": {
+      "tooling": "7.0.6 -> 7.1.2",
+      "advisory": "GHSA-ghv9-86vm-4v8m"
+    },
+    "minimatch": {
+      "toolingOverride": "11.0.1 -> 11.0.8",
+      "advisories": [
+        "GHSA-cf2h-pxjq-68xw",
+        "GHSA-c859-jr93-m5j4"
+      ]
+    },
+    "hostedHarness": "upload-only staging, one explicit activation, receipt archival, bounded stabilization, interruption failure recording"
+  },
+  "localTests": {
+    "exactWorkerAbortRecoveryAndRestore": {
+      "status": "PASS",
+      "concurrentAdmissions": 60,
+      "concurrentDenials": 1
+    },
+    "economicClientFuzz": {
+      "status": "PASS",
+      "transitions": 16000,
+      "seeds": 4,
+      "curves": 160,
+      "scope": "TypeScript client arithmetic, not program execution"
+    },
+    "persistentQuotaFuzz": {
+      "status": "PASS",
+      "operations": 6000,
+      "seeds": 3
+    },
+    "offlineActivationRegression": {
+      "status": "PASS",
+      "tests": 2
+    },
+    "identityPreviewRegressions": {
+      "status": "PASS",
+      "tests": 9
+    },
+    "walletRpcBuilderRegressions": {
+      "status": "PASS",
+      "tests": 41
+    },
+    "targetedEslint": "PASS",
+    "mainnetReadProfileBuild": "PASS"
+  },
+  "hosted": {
+    "newHostedTestsExecuted": false,
+    "restartRecovery": "BLOCKED_CODESPACE_SIGN_IN",
+    "quotaRetention": "BLOCKED_CODESPACE_SIGN_IN",
+    "currentNormalWorkerHealth": "UNVERIFIED",
+    "protectedFrontendHttp": "BLOCKED_NO_SHARE_NO_BYPASS",
+    "existingPreview": {
+      "id": "dpl_CfW1Z5UkRVZ84wHd99UzJDDqsFzu",
+      "state": "READY",
+      "target": null
+    }
+  },
+  "programSourcesChanged": false,
+  "privateKeysGeneratedOrUsed": false,
+  "blockchainTransactions": 0,
+  "solSpending": 0,
+  "deployments": 0,
+  "publicWritesEnabled": false,
+  "finalOwnerIdentityExecutable": "PENDING_OWNER_PUBLIC_IDENTITIES",
+  "mainnetProductionSigningProfile": "NOT_IMPLEMENTED; existing read-preview remains hard-disabled",
+  "mainnetDeployment": "NOT_AUTHORIZED",
+  "publicTrading": "DISABLED",
+  "appAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "workerAudit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "sourceHashes": {
+    "scripts/readiness/mainnet-worker-hosted.py": "397d7383b0aa6dedec99c3281fc6701feed79df4751b1afc35ae504c4cbbed1f",
+    "scripts/test-mainnet-worker-recovery.mjs": "5c73e530f9a4cb3c11e3ecf89b84f3251e8b86a579139b0eca350232933f04c7",
+    "scripts/test-mainnet-economic-fuzz.mjs": "a69c540d866b9ccfa012e8cd3ee5c477d01d310b9d683c2bf48ba16fc9abdb00",
+    "scripts/test-shared-quota-fuzz.mjs": "87c0c97b27bd7301c969bd69c36080a29276ca64c09717f6519920733eaa6a03",
+    "package-lock.json": "86e95f1916f3fe50b101116de0d12d52fdddc5a492ff98de5509c2667113cca8",
+    "workers/shared-devnet/package-lock.json": "e4eabd47f080ea44de1f5e4750229c0545951c71afd4e4437405e4922d6bedaf"
+  }
+}

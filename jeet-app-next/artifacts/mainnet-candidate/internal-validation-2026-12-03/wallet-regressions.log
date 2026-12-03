@@ -1,0 +1,65 @@
+(node:12) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/src/lib/wallet-amm.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ pinned CPMM exact-input math rounds fee up and output down in raw units (1.61224ms)
+✔ AMM quote rejects dust, exhausted reserves, excessive slippage, and u64 overflow (0.636328ms)
+✔ config parser rejects substituted layouts and unpayable fee shares (0.295545ms)
+✔ oversized reviewed transaction is rejected before any simulation or signature (11.412865ms)
+✔ AMM builders recompute reviewed fees, direction, reserves and minimum output before constructing a swap (26.843983ms)
+(node:13) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/src/lib/wallet-transactions.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ exact decimal amounts reject precision loss, exponents, signs and overflow (2.558895ms)
+✔ local config rejects public genesis, disabled mode, remote RPC and cross-origin (3.559673ms)
+✔ RPC rejects arbitrary methods, batches, unsafe preflight and unbounded scans (0.576028ms)
+✔ signed execution confirms once and clears saved signature (88.923715ms)
+✔ wrong genesis never broadcasts (2.580708ms)
+✔ missing program never broadcasts (2.476161ms)
+✔ substituted loader never broadcasts (2.44926ms)
+✔ simulation rejection never broadcasts (4.678388ms)
+✔ insufficient SOL never broadcasts (7.216543ms)
+✔ no network fee never broadcasts (5.506857ms)
+✔ expired signing never broadcasts (11.281517ms)
+✔ rejection is explicit; duplicate calls are blocked while wallet signing is pending (6.464489ms)
+✔ disconnect or changed chain after signature cannot broadcast (8.345514ms)
+✔ wallet message substitution cannot broadcast (6.702929ms)
+✔ save failure blocks broadcasting (11.97394ms)
+✔ lost send response reconciles known signature without resending (15.819114ms)
+✔ unknown result remains saved and blocks new submissions, even with a new executor (477.909252ms)
+✔ confirmed failure clears liability to retry without reporting success (17.180505ms)
+✔ finalized expiration clears only after history is checked again (468.270941ms)
+✔ abort after wallet signature prevents submission (8.636852ms)
+✔ read-only and send-only wallets cannot silently broadcast (0.959075ms)
+✔ network change after wallet signature prevents broadcast (7.047718ms)
+✔ reconciliation never clears a newer saved signature (466.303923ms)
+✔ a wallet signature for the wrong key cannot broadcast or create a pending receipt (9.301319ms)
+(node:14) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/src/lib/wallet-rpc-server.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ concurrent public RPC calls serialize, pace and do not reorder (2.736723ms)
+✔ bounded queue rejects overload and aborted queued work cannot reach the provider (2.908953ms)
+✔ 429 retries have exponential backoff and preserve the identical signed-wire body (3.539613ms)
+✔ long Retry-After stops retries rather than violating provider cooldown (1.04219ms)
+✔ persistent 429 is bounded and ambiguous send transport failures are never resent (0.886045ms)
+✔ SDK discovery transport retains exact u64 integers (46.635793ms)
+✔ provider denial applies to queued calls and recovers after its cooldown (1.384797ms)
+(node:15) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/src/lib/wallet-v5-trade.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/57ba21638fd5/jeet-recovery/jeet-app-next/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ V5 wallet budget chooses exact executable quanta within fee-inclusive spend (2.835402ms)
+✔ redemption keeps the program fee split and rounds minimum net SOL down (0.757371ms)
+✔ opening limits use gross purchases and expired caps do not suppress quotes (1.089802ms)
+✔ unactivated, not-yet-open and migrated launches cannot construct a quote (0.448626ms)
+✔ trade builders reject altered review amounts, stale setup and insufficient wallet limits before signing (45.827866ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1998.881099
