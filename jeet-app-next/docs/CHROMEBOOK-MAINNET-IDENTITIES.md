@@ -54,3 +54,18 @@ Eject both drives and store them separately from each other and from their passp
 ## 4. Share public addresses and stop
 
 Send the four public addresses with their role names. The final candidate can be built from the program and containment addresses. The payer and upgrade authority are inputs to deployment preflight. The existing treasury remains fixed. A later key-control challenge uses only detached off-chain signatures and can follow once the source commit and addresses are fixed. Keep the encrypted files and passphrases offline. See the [release gate and operator runbook](MAINNET-RELEASE-GATE.md).
+
+## 5. Later: prove address control without a transaction
+
+Defer this step until the final source commit and all public addresses are agreed. Receive the public ceremony challenge JSON and independently compare its full 40-character source commit, four role addresses, fixed treasury, and 24-hour validity period. Move only that public JSON to the offline Chromebook. The helper reconstructs the exact non-transaction statement and refuses altered text, extra fields, mismatched roles or expired challenges.
+
+Replace `FULL_SOURCE_COMMIT` below with the independently verified commit. Run locally, offline, using the encrypted files from step 2:
+
+```bash
+python3 ~/chromebook-mainnet-keys.py sign-challenge program ~/challenge.json FULL_SOURCE_COMMIT
+python3 ~/chromebook-mainnet-keys.py sign-challenge containmentAuthority ~/challenge.json FULL_SOURCE_COMMIT
+python3 ~/chromebook-mainnet-keys.py sign-challenge deploymentPayer ~/challenge.json FULL_SOURCE_COMMIT
+python3 ~/chromebook-mainnet-keys.py sign-challenge initialUpgradeAuthority ~/challenge.json FULL_SOURCE_COMMIT
+```
+
+OpenSSL prompts locally for each passphrase; it may prompt twice for public-address derivation and signing. Review the printed statement. Each output contains a public address and detached public signature. Return only those four signature JSON objects. No private key is exported, no wallet is funded, and no blockchain transaction is constructed or submitted. Temporary files contain only the public statement, public key and signature. The existing treasury requires its own detached proof using its current owner-controlled signer; do not regenerate or relocate its key. An off-chain proof does not authorize deployment, spending, authority changes or public trading.

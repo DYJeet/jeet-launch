@@ -14,6 +14,7 @@ const CPMM = address('CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C');
 const CPMM_FEE_RECIPIENT = address('DNXgeM9EiiaAbaWvwjHj9fQQLAX5ZsfHyvmYUNRAdNC8');
 const METADATA = address('metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s');
 const PREVIEW_ARTIFACTS = new Set([
+  '179071216484a1fd58d17cf029dc74809feaa630f0ae20e3174906532db7a83e',
   'f3870160fbcdfc3040dde20d63a2b7918db77f1b2dac0648d5f79b76bdee7b1a',
   '13e0a87c97ba5b670bc2fd358a145618bff4be7fda5460b533e2dc1e3ac424fa',
   'e4516444814532383d1dce55dd84f0b88dacbb35435f738596b1c7fb725e2e2c',

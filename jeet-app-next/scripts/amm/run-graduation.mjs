@@ -5,6 +5,7 @@ import { once } from "node:events";
 import { createHash } from "node:crypto";
 import { address, getProgramDerivedAddress } from "@solana/kit";
 import assert from 'node:assert/strict';
+import { localGenesisAccount } from './local-genesis-account.mjs';
 import { CPMM as defaultAmm, WSOL, TOKEN, FEE as defaultFee, SYSTEM, bytes } from "./cpmm.mjs";
 import { mainnetGraduationProfile } from '../../src/lib/launch-graduation.ts';
 const candidate = process.env.JEET_LOCAL_MAINNET_FIXTURE_PROGRAM;
@@ -53,7 +54,7 @@ for (const [i, [key, owner, data]] of [
 ].entries()) {
   const f = dir + `/genesis-${i}.json`;
   if (profile) {
-    const source = JSON.parse(await readFile(fixtureDir + '/cpmm-mainnet-account-' + (i + 1) + '.json'));
+    const source = localGenesisAccount(await readFile(fixtureDir + '/cpmm-mainnet-account-' + (i + 1) + '.json', 'utf8'));
     assert.equal(source.pubkey, key);
     assert.equal(source.account.owner, owner);
     assert(!source.account.executable);
