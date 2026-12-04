@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "positive": 27,
+  "rejections": 49,
+  "executableSha256": "179071216484a1fd58d17cf029dc74809feaa630f0ae20e3174906532db7a83e",
+  "raydiumSha256": "c383e1c5b1f578f3d1bf42f12360fca67225b9adda0f3b6c293ad0d6b966818d",
+  "binarySourceCommit": "5fecb819a97ccc9bd89722853732ff3448aefff0",
+  "harnessSourceCommit": "e14437933ffafa150d0141cdb3564acd44b98961",
+  "network": "local validator replay using Mainnet CPMM and fixture JeeT identities",
+  "publicBlockchainTransactions": 0
+}

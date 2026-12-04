@@ -1,0 +1,19 @@
+{
+  "sourceCommit": "5fecb819a97ccc9bd89722853732ff3448aefff0",
+  "program": "36VASLSKLFD2KokjXG7V28veZvXEsyHRKefLonPaAKzv",
+  "containmentAuthority": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "sha256": "179071216484a1fd58d17cf029dc74809feaa630f0ae20e3174906532db7a83e",
+  "byteLength": 278128,
+  "profile": {
+    "feature": "mainnet",
+    "builder": "4.4.0",
+    "platformTools": "v1.57",
+    "arch": "v0",
+    "matchingBuilds": 2
+  },
+  "status": "PASS",
+  "matchesPriorReplayedFixture": false,
+  "fixtureOnly": true,
+  "blockchainTransactions": 0,
+  "sourceCleanAfterBuild": true
+}
