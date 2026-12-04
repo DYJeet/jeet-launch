@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-12-04T16:07:20.325904+00:00",
+  "statuses": {
+    "checkpoint": 200,
+    "recoveryProbeState": 400
+  },
+  "requests": 2,
+  "normalWorkerDiagnosticRemoved": true,
+  "blockchainTransactions": 0,
+  "deployments": 0
+}

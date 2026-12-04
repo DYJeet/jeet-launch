@@ -1,0 +1,32 @@
+{
+  "network": "mainnet",
+  "checkedAt": "2026-12-04T16:08:59.689Z",
+  "kind": "rent-only planning estimate",
+  "binaryLength": 278128,
+  "capacity": 278128,
+  "sizes": {
+    "program": 36,
+    "programData": 278173,
+    "temporaryBuffer": 278165
+  },
+  "deploymentRentLamports": {
+    "program": "833120",
+    "programData": "1413769080",
+    "temporaryBuffer": "1413728440",
+    "persistent": "1414602200",
+    "conservativeFundingBeforeFees": "2828330640"
+  },
+  "appRentLamports": {
+    "mint": "1066800",
+    "tokenAccount": "1488440",
+    "custody": "1102360",
+    "opening": "1198880",
+    "curve": "1981200",
+    "feeVault": "1427480",
+    "graduation": "1935480",
+    "buyerReceipt": "1061720",
+    "releaseControl": "701040",
+    "newLaunchAccountBudgetBeforeMetadataAndFees": "14605000",
+    "firstBuyerBothAccounts": "2550160"
+  }
+}

@@ -137,3 +137,10 @@ test('read-preview fixture stays readable but cannot be used by the final deploy
   await assert.rejects(verify({},'/must-not-read.so','a'.repeat(64),fixture,keys[0]), /read-preview fixture/);
   await assert.rejects(verify({},'/must-not-read.so','a'.repeat(64),keys[0],fixture), /read-preview fixture/);
 });
+
+test('the newly reproduced fixture hash cannot be promoted as an owner Mainnet candidate', async () => {
+  await assert.rejects(verify({}, '/must-not-read.so',
+    '179071216484a1fd58d17cf029dc74809feaa630f0ae20e3174906532db7a83e',
+    '36VASLSKLFD2KokjXG7V28veZvXEsyHRKefLonPaAKzv',
+    '5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC'), /fixture or Devnet artifact/);
+});
