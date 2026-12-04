@@ -17,3 +17,9 @@ Metadata uploads require the complete pilot settings, current Mainnet genesis, e
 - Mode 1 uses the containment authority as the pilot wallet. Its signer is therefore security-sensitive; compromise can change release mode. Owner-controlled custody and an explicit pilot decision are required. No signer is stored in hosting, source or this workspace.
 - Raydium liquidity is public once migrated. JeeT containment cannot pause third-party AMM swaps or undo migration. A Mainnet migration needs its own bounded approval.
 - Mainnet program identities, final reproducible bytes, current dependencies, exact deployment messages/fees and real wallet settlement acceptance remain release gates. No external audit is claimed.
+
+## Candidate validation
+
+The operational profile built successfully from the staged candidate tree and passed local HTTPS relay/SQLite integration. Unsigned submissions were refused; a correctly signed synthetic wire reached only the synthetic local RPC. Closed mode blocked new exposure and uploads while a simple redemption message reached simulation. Exact-origin rejection passed. The retained alternative Chromium 153 passed desktop/mobile-emulation connection and creation-form acceptance with a non-signing synthetic Wallet Standard account. The browser made no transaction. Client bundle and HTML scans found neither server-only fixture credential. See `artifacts/mainnet-candidate/private-pilot-integration-2026-12-04.json` for scope and source fingerprints.
+
+The read-only Mainnet inspection path was kept separate from pilot verification; its regression passed and it still refuses signing. A build-harness CA configuration error was corrected by preserving existing trusted roots and appending only the generated local fixture certificate. TLS verification was not disabled. Browser recovery reused the exact built application after source-fingerprint comparison; completed build/HTTP checks were retained rather than rerun.

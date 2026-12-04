@@ -175,3 +175,18 @@ test('Mainnet creation, metadata, activation and buy messages include canonical 
     assert(!redemption.accounts.some(meta => meta.address === control));
   `));
 });
+
+
+test('the existing read-only Mainnet profile can inspect a program without enabling the pilot', () => {
+  passed(run(`
+    import assert from 'node:assert/strict';
+    import {WalletTransactionExecutor} from './src/lib/wallet-transactions.ts';
+    import {MAINNET_GENESIS} from './src/lib/wallet-environment.ts';
+    import {WALLET_PROGRAM_ADDRESS} from './src/lib/wallet-program.ts';
+    const call=value=>({send:async()=>value});
+    const rpc={getGenesisHash:()=>call(MAINNET_GENESIS),getAccountInfo:()=>call({value:{executable:true,owner:'BPFLoaderUpgradeab1e11111111111111111111111'}})};
+    const executor=new WalletTransactionExecutor({network:'mainnet',chain:'solana:mainnet',genesis:MAINNET_GENESIS,program:WALLET_PROGRAM_ADDRESS,rpcPath:'/api/wallet/rpc'},'https://candidate.example/api/wallet/rpc',()=>null,{get:()=>null,put:()=>{},remove:()=>{}},()=>{},100,rpc);
+    await executor.network();
+    await assert.rejects(executor.execute(()=>[],0n),/disabled/);
+  `));
+});

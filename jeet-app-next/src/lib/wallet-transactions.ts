@@ -150,9 +150,8 @@ export class WalletTransactionExecutor {
       .send({ abortSignal: AbortSignal.timeout(8000) });
     if (genesis !== this.environment.genesis)
       throw Error("RPC network changed. No transaction was submitted.");
-    if (this.environment.network === 'mainnet') {
-      const pilot = compiledMainnetPilotProfile();
-      if (!pilot) throw Error('A complete private Mainnet pilot profile is required.');
+    const pilot = this.environment.network === 'mainnet' ? compiledMainnetPilotProfile() : null;
+    if (pilot) {
       await verifyMainnetPilotState(this.rpc, pilot, true);
       return;
     }
