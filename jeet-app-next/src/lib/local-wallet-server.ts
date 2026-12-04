@@ -1,3 +1,4 @@
+import { mainnetPilotConfigurationReady } from './mainnet-pilot-policy.ts';
 // Server-only configuration. Never accepts a caller-provided RPC URL or a signing key.
 import {
   validateWalletEnvironment,
@@ -9,7 +10,7 @@ import { DEVNET_GENESIS, MAINNET_GENESIS } from "./wallet-environment.ts";
 import { walletUpstreamFetch } from "./wallet-rpc-server.ts";
 
 export function walletModeEnabled() {
-  if (WALLET_NETWORK === "mainnet") return process.env.JEET_MAINNET_READ_PREVIEW === "1";
+  if (WALLET_NETWORK === "mainnet") return process.env.JEET_MAINNET_READ_PREVIEW === "1" || mainnetPilotConfigurationReady(process.env);
   return WALLET_NETWORK === "devnet" ? process.env.JEET_DEVNET_WALLET === "1" : process.env.JEET_LOCAL_WALLET === "1";
 }
 
@@ -66,12 +67,13 @@ function codespacesForwardedHost(request: Request, origin: URL) {
 }
 
 function mainnetReadConfiguration(request: Request, pageNavigation: boolean) {
-  if (process.env.JEET_MAINNET_READ_PREVIEW !== "1" ||
+  const pilot = process.env.NEXT_PUBLIC_JEET_MAINNET_MODE === "pilot";
+  if ((pilot ? !mainnetPilotConfigurationReady(process.env) : process.env.JEET_MAINNET_READ_PREVIEW !== "1") ||
       process.env.JEET_MAINNET_PROGRAM_ID !== WALLET_PROGRAM_ADDRESS ||
       process.env.JEET_DEVNET_WALLET === "1" || process.env.JEET_LOCAL_WALLET === "1" ||
       (process.env.VERCEL === "1" && process.env.VERCEL_ENV !== "preview"))
     throw Error("Isolated Mainnet read preview configuration is required.");
-  const configuredOrigin = process.env.JEET_MAINNET_PREVIEW_ORIGIN;
+  const configuredOrigin = pilot ? process.env.JEET_MAINNET_PILOT_ORIGIN : process.env.JEET_MAINNET_PREVIEW_ORIGIN;
   const deployment = process.env.VERCEL === "1" ? process.env.VERCEL_URL : undefined;
   // Vercel's system hostname belongs to this deployment. It never comes from request headers.
   const origin = new URL(deployment ? "https://" + deployment : configuredOrigin ?? "");

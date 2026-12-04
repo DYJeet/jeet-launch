@@ -1,0 +1,31 @@
+{
+  "status": "PASS_TARGETED_BUILD_PENDING",
+  "baseCommit": "7f555e8d369d466065009d135896d67e3c0385b5",
+  "testsPassed": 53,
+  "typecheck": "PASS",
+  "targetedLint": "PASS",
+  "scope": "Synthetic RPC and disposable signatures; no installed Phantom or Mainnet execution",
+  "hostedSettingsChanged": false,
+  "blockchainTransactions": 0,
+  "checks": [
+    "Complete isolated Preview pilot configuration",
+    "Finalized executable hash, upgrade authority and release-mode validation",
+    "Owner payer, canonical wire and signature checks",
+    "Budget including network fee enforced before signing",
+    "Changed executable rejected before submission",
+    "Affected wallet, Mainnet read-profile, AMM and graduation regressions"
+  ],
+  "sourceSha256": {
+    "next.config.ts": "66188c334a814b6ffed64b4c17618769067fa5d122d5f498b4821889237cc27f",
+    "src/lib/mainnet-pilot-policy.ts": "3893681eff259bc2c0ffa870549af07bd11e101f52f6eb4eabff15122d8cef8b",
+    "src/lib/mainnet-pilot-state.ts": "b59497a098c8d4e7b63539481cb14728e7a2cb5994d94f766cd68079ab46163c",
+    "src/lib/mainnet-pilot-wire.ts": "337144fdd2a8a4b77f96537b7e0f1339309d83f2efb2a59608bbe76c351d8915",
+    "src/lib/public-beta.ts": "0256e511064189ac75e0f3e1c75c2abe02407be8dd2a863097d3fbacb3c7d4cc",
+    "src/lib/public-write-policy.ts": "b046ee7a5b69932d4322d0c6921470fe0126c3d2ff55cc208474f5343bf8b9be",
+    "src/lib/local-wallet-server.ts": "07244fbdb704ff96443556e0d169815405b8d4ffa74da6ad9408140e24cc8952",
+    "src/lib/wallet-transactions.ts": "6c03b8639270bd7e970c317287ea9191c13262e911387762be0d2237a701ee66",
+    "src/lib/wallet-amm.ts": "eac0b929aa747ff364d51477069180a663c520f5fb90e69a48848a745c206aa1",
+    "src/app/api/wallet/rpc/route.ts": "27a7abf9ccf9fbd484a556341a1f290aca151de90bbb11679d4cd98f3b76e58f",
+    "src/app/api/local-assets/route.ts": "f0830323d1662714bd9af6863e690b9169611a7120e7f3a16b5a1394cb64f22e"
+  }
+}

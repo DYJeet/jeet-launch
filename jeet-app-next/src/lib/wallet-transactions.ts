@@ -1,3 +1,5 @@
+import { assertPilotWallet, compiledMainnetPilotProfile } from './mainnet-pilot-policy.ts';
+import { verifyMainnetPilotState } from './mainnet-pilot-state.ts';
 import { assertTransactionsEnabled } from "./public-beta.ts";
 /** Signing-only Wallet Standard execution. Never delegates broadcasting to a wallet. */
 import {
@@ -135,6 +137,11 @@ export class WalletTransactionExecutor {
       throw Error(
         "Connect a signing-capable Solana wallet on the configured test network. Wallet changed or disconnected.",
       );
+    if (this.environment.network === 'mainnet') {
+      const pilot = compiledMainnetPilotProfile();
+      if (!pilot) throw Error('A complete private Mainnet pilot profile is required.');
+      assertPilotWallet(pilot, c.account.address);
+    }
     return c;
   }
   async network() {
@@ -143,6 +150,12 @@ export class WalletTransactionExecutor {
       .send({ abortSignal: AbortSignal.timeout(8000) });
     if (genesis !== this.environment.genesis)
       throw Error("RPC network changed. No transaction was submitted.");
+    if (this.environment.network === 'mainnet') {
+      const pilot = compiledMainnetPilotProfile();
+      if (!pilot) throw Error('A complete private Mainnet pilot profile is required.');
+      await verifyMainnetPilotState(this.rpc, pilot, true);
+      return;
+    }
     const program = await this.rpc
       .getAccountInfo(address(this.environment.program), {
         encoding: "base64",
@@ -155,6 +168,7 @@ export class WalletTransactionExecutor {
       : ["BPFLoaderUpgradeab1e11111111111111111111111"];
     if (!executable?.executable || !loaders.includes(executable.owner))
       throw Error("Expected configured JeeT program is unavailable or has an unexpected loader.");
+
   }
   async reconcile(wallet: string) {
     const key = this.key(wallet);
@@ -372,6 +386,11 @@ export class WalletTransactionExecutor {
           .getBalance(address(wallet), { commitment: "confirmed" })
           .send({ abortSignal: AbortSignal.timeout(8000) })
       ).value;
+      if (this.environment.network === 'mainnet') {
+        const pilot = compiledMainnetPilotProfile();
+        if (!pilot) throw Error('A complete private Mainnet pilot profile is required.');
+        assertPilotWallet(pilot, wallet, maximumDebitLamports + fee);
+      }
       if (balance < maximumDebitLamports + fee)
         throw Error(
           "Insufficient SOL for the disclosed expenditure and network fee.",

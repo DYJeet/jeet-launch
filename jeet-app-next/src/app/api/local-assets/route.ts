@@ -1,3 +1,6 @@
+import { compiledMainnetPilotProfile } from '@/lib/mainnet-pilot-policy';
+import { verifyMainnetPilotState } from '@/lib/mainnet-pilot-state';
+import { createServerWalletRpc } from '@/lib/wallet-rpc-server';
 import { publicBetaServerReadOnly } from "@/lib/public-beta";
 import { admitPublicRequest } from '@/lib/public-read-limit';
 import {
@@ -14,7 +17,12 @@ export async function POST(request: Request) {
   if (!(await admitPublicRequest(request, 'upload'))) return Response.json({ error: 'Upload quota unavailable or exhausted.' }, { status: 429, headers: { 'retry-after': '3600' } });
   try {
     const config = localWalletConfiguration(request);
-    if (config.environment.network === "mainnet") return Response.json({ error: "Mainnet asset writes are disabled." }, { status: 403 });
+    if (config.environment.network === 'mainnet') {
+      const pilot = compiledMainnetPilotProfile();
+      if (!pilot) return Response.json({ error: 'Mainnet asset writes are disabled.' }, { status: 403 });
+      await checkedLocalGenesis(config.url, config.environment.genesis);
+      await verifyMainnetPilotState(createServerWalletRpc(config.url), pilot);
+    }
     if (active >= 2) return Response.json({error:"Upload busy; retry after the current operation finishes."}, { status: 429 });
     if (!request.headers.get("content-type")?.startsWith("application/json"))
       return Response.json({error:"JSON required"}, { status: 415 });
@@ -43,7 +51,9 @@ export async function POST(request: Request) {
         at += chunk.length;
       }
       const host = request.headers.get("host") ?? new URL(request.url).host;
-      const origin = config.environment.network === "devnet"
+      const origin = config.environment.network === "mainnet"
+        ? new URL(process.env.JEET_MAINNET_PILOT_ORIGIN!).origin
+        : config.environment.network === "devnet"
         ? new URL(process.env.JEET_DEVNET_WALLET_ORIGIN!).origin
         : `http://${host}`;
       const result = await createLocalLaunchAssets(

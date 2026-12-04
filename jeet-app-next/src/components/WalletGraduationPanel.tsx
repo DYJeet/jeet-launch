@@ -125,7 +125,7 @@ function Graduation({environment,launch,onRefresh}:Props) {
       {current && <><p>Current SPL LP supply: {current.lpSupply.toString()} base units</p>
         <p>Available pool liquidity: {sol(current.a.mint0===NATIVE_MINT?current.reserve0:current.reserve1)} and {tokenAmount(current.a.mint0===NATIVE_MINT?current.reserve1:current.reserve0)} tokens</p></>}
       {!current && <p role="status">External AMM balances unavailable. Refresh state to try again.</p>}
-      <p>Raydium fees apply to swaps. JeeT’s bonding-curve fees apply only before migration. This local pool is unavailable in public explorers.</p>
+      <p>Raydium fees apply to swaps. JeeT’s bonding-curve fees apply only before migration. {environment.network === "local" ? "This local pool is unavailable in public explorers." : "This pool is on the configured public network; AMM program upgrades and fees remain external controls."}</p>
     </div>}
     {(migrated||state.eligible) && (!wallet ? migrated && <div className="flex flex-wrap gap-2">{wallets.map(w=><button key={w.name} className={button} disabled={connect.isRunning} onClick={()=>connect.dispatch(w)}>Connect {w.name}</button>)}</div> : <>
       {migrated && <button className={button} onClick={()=>{abort.current?.abort();setReview(null);disconnect.dispatch();}}>Disconnect AMM wallet</button>}
@@ -138,7 +138,7 @@ function Graduation({environment,launch,onRefresh}:Props) {
       {!migrated && <button className={button} disabled={disabled} onClick={()=>void action(async owner=>{
         setReview(null);await executor.network();
         const plan=await graduationPreview(executor,await readWalletLaunch(executor,mint,creator),owner);
-        const cost=await preflight(owner,plan.build(createNoopSigner(owner)));
+        const cost=await preflight(owner,await plan.build(createNoopSigner(owner)));
         setReview({kind:"graduation",plan,cost,owner});
       })}>Review graduation</button>}
       {migrated && current && <>

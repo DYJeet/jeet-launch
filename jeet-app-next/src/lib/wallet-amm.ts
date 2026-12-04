@@ -1,3 +1,5 @@
+import { compiledMainnetPilotProfile, assertPilotWallet } from './mainnet-pilot-policy.ts';
+import { withMainnetReleaseControl } from './mainnet-release-control.ts';
 /** Network-pinned Raydium CPMM adapter. Public migration stays gated. */
 import {
   AccountRole, address, generateKeyPairSigner, getAddressDecoder,
@@ -148,7 +150,12 @@ export async function ammInstructions(m: AmmMarket, q: AmmPreview, payer: Transa
   return ix;
 }
 export async function graduationPreview(executor: WalletTransactionExecutor, launch: WalletLaunchSnapshot, wallet: Address) {
-  if (executor.environment.network !== "local")
+  const pilot = executor.environment.network === 'mainnet' ? compiledMainnetPilotProfile() : null;
+  if (pilot) {
+    assertPilotWallet(pilot, wallet);
+    await executor.network();
+  }
+  if (executor.environment.network !== "local" && !pilot)
     throw Error("Public-network liquidity migration is disabled; local-validator verification only.");
   const s = launch.state;
   if (!s || !launch.terms || launch.terms.migrated || s.migrated || !s.eligible || s.sold !== s.inventory ||
@@ -170,7 +177,11 @@ export async function graduationPreview(executor: WalletTransactionExecutor, lau
   const rents = await Promise.all([0n,165n,82n,637n,4075n,262n].map(size=>executor.rpc.getMinimumBalanceForRentExemption(size).send(timeout())));
   if(!curve || curve.lamports<rents[5]+s.reserve)throw Error("Curve lamports cannot cover the disclosed liquidity deposit.");
   const maximum = bounded(cfg.setupFee + rents[0] + rents[1]*5n + rents[2] + rents[3] + rents[4]);
-  const build = (caller:TransactionSigner) => [compute,graduateInstruction({...launch.addresses,...a,caller,sequence:s.sequence,nonce:0n,maxSetupLamports:maximum})];
+  const build = async (caller:TransactionSigner) => {
+    if (caller.address !== wallet) throw Error('Graduation caller differs from the reviewed wallet.');
+    const instruction = graduateInstruction({...launch.addresses,...a,caller,sequence:s.sequence,nonce:0n,maxSetupLamports:maximum});
+    return [compute, pilot ? await withMainnetReleaseControl(defaultGraduationProfile.program, instruction) : instruction];
+  };
   return { wallet, launch, a, maximum, setupFee:cfg.setupFee, tokens:s.migrationInventory, sol:s.reserve, build };
 }
 export async function migrationSignature(executor: WalletTransactionExecutor, launch: WalletLaunchSnapshot) {

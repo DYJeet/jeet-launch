@@ -1,4 +1,5 @@
 "use client";
+import { MAINNET_PILOT_ENABLED } from "@/lib/public-beta";
 import { WALLET_NETWORK, WALLET_NETWORK_LABEL } from "@/lib/wallet-program";
 import { describeLaunchReadError } from "@/lib/wallet-read-error";
 import LaunchFeeClaims from "./LaunchFeeClaims";
@@ -53,7 +54,7 @@ export default function WalletLaunchReader({ mint }: { mint: string }) {
   const row = (label: string, value: string) => <div className="border-b border-white/10 py-3"><dt className="text-xs text-white/50">{label}</dt><dd className="break-all text-sm">{value}</dd></div>;
   return <section className="mx-auto max-w-4xl space-y-5 px-5 py-8" data-testid="launch-reader">
     <h1 className="text-2xl font-black">{s?.metadata?.name ?? "On-chain launch details"}</h1>
-    <p className="text-sm text-yellow-200">{WALLET_NETWORK === "mainnet" ? "Private Mainnet read preview; transaction operations are disabled." : WALLET_NETWORK === "devnet" ? "Solana Devnet; test tokens and test SOL only." : "Local validator only."} On-chain facts are checked against canonical accounts. Off-chain images, descriptions and links are not independently verified. No safety guarantee.</p>
+    <p className="text-sm text-yellow-200">{WALLET_NETWORK === "mainnet" ? (MAINNET_PILOT_ENABLED ? "Private owner-only Mainnet pilot; real SOL and explicit wallet signatures." : "Private Mainnet read preview; transaction operations are disabled.") : WALLET_NETWORK === "devnet" ? "Solana Devnet; test tokens and test SOL only." : "Local validator only."} On-chain facts are checked against canonical accounts. Off-chain images, descriptions and links are not independently verified. No safety guarantee.</p>
     <button className="rounded-xl border border-[#9cff43]/30 px-5 py-3 text-[#9cff43]" onClick={() => setRefresh(n => n + 1)}>Refresh on-chain state</button>
     {!result && <p role="status">Loading launch accounts…</p>}
     {result?.error && <p role="alert">{result.error}</p>}

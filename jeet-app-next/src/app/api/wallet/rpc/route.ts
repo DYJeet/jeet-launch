@@ -1,3 +1,7 @@
+import { compiledMainnetPilotProfile } from '@/lib/mainnet-pilot-policy';
+import { verifyMainnetPilotState } from '@/lib/mainnet-pilot-state';
+import { validateMainnetPilotWire } from '@/lib/mainnet-pilot-wire';
+import { createServerWalletRpc } from '@/lib/wallet-rpc-server';
 import { admitPublicRequest } from "@/lib/public-read-limit";
 import {
   checkedLocalGenesis,
@@ -46,6 +50,12 @@ export async function POST(request: Request) {
       if (["sendTransaction", "simulateTransaction"].includes(String(body.method)) && !(await admitPublicRequest(request, 'write')))
         return Response.json({ error: 'Shared transaction quota unavailable or exhausted. Nothing forwarded.' }, { status: 429, headers: { 'retry-after': '60' } });
       await checkedLocalGenesis(url, environment.genesis);
+      if (environment.network === 'mainnet' && ['sendTransaction', 'simulateTransaction'].includes(String(body.method))) {
+        const pilot = compiledMainnetPilotProfile();
+        if (!pilot) throw Error('Private pilot configuration required.');
+        const wire = await validateMainnetPilotWire(String((body.params as unknown[])[0]), pilot, body.method === 'sendTransaction');
+        await verifyMainnetPilotState(createServerWalletRpc(url), pilot, wire.allowClosed);
+      }
       const result = await walletUpstreamFetch(url, raw, request.signal);
       if (!result.ok) {
         await result.body?.cancel();
