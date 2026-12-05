@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "sourceCommit": "e5b67e5906a21ad0f6893d6ac85a148827371e97",
+  "sourceTree": "4e3031b333b4ecba1d77098b8e43f6d122877a8e",
+  "verifiedKitFiles": 8,
+  "scope": "Standalone bundled Node tools from isolated directory with no node_modules; synthetic message/receipt fixtures only",
+  "checks": [
+    "all distributed file hashes match",
+    "batch reconstructed identically to source",
+    "all signatures assembled and verified",
+    "ceremony issuer executes without dependency CLI side effects",
+    "approval template remains unauthorized",
+    "cloud owner-key use rejected",
+    "read-only CLI starts without external dependencies"
+  ],
+  "publicBlockchainTransactions": 0,
+  "ownerKeysUsed": false,
+  "matchingBuilds": 2,
+  "archiveSha256": "898cbaafafdc545afb1819c69ef79dda7f355a24351fbab12284ccc04e6123cc",
+  "archiveBytes": 178521
+}
