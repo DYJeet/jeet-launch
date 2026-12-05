@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Mock-RPC signed broadcaster, local HTTP proof verification and synthetic browser acceptance; not a live Mainnet deployment",
+  "baseCommit": "b8a105993fa2a3bbcb62a35870d68ff40d5a0201",
+  "nodeTestsPassed": 21,
+  "pythonCeremonyTestsPassed": 3,
+  "publicBlockchainTransactions": 0,
+  "ownerKeysUsed": false,
+  "repeated285TransactionRehearsal": false,
+  "hostedWorkerChanged": false,
+  "sourceSha256": {
+    "scripts/readiness/mainnet-deployment-broadcast.mjs": "5ce66d9a0220fa29e726faff5bdc5889c0401c560a574b0befc26cd88d92051f",
+    "scripts/readiness/owner-broadcast-deployment.mjs": "ac30d1d4004001ff17f0acd68a8665fca075bc23e54fa5d54a08cd713221a18d",
+    "scripts/readiness/owner-wallet-proof.mjs": "bc1f064db91cd3509fa4d5b1ee01a31beff6089bf0aa2e621081769098999331",
+    "scripts/readiness/mainnet-identities.mjs": "310f9605b5e8dc49d6073fd7ad11e04bc4adacee24c5628931528e22243294c7",
+    "scripts/readiness/chromebook-mainnet-keys.py": "3cc82b8d82eae69f9aaf6cfbec9b00ba73d3764999ee268b118bdf3e4dcbff4b"
+  },
+  "failClosedCases": [
+    "unauthorized/expired approval",
+    "wrong genesis",
+    "cumulative debit ceiling",
+    "changed roles/capacity/rent/fees",
+    "insufficient balance",
+    "occupied deployment accounts",
+    "failed signed simulation",
+    "journal persistence error",
+    "uncertain send retained and never automatically resent",
+    "invalid or missing signatures",
+    "corrupt upload readback",
+    "changed loader/upgrade authority/executable bytes",
+    "foreign origin/role/forged or duplicate proof",
+    "tampered or expired off-chain challenge"
+  ],
+  "hostedPreview": {
+    "deployment": "dpl_CfW1Z5UkRVZ84wHd99UzJDDqsFzu",
+    "statusObserved": "READY",
+    "runtimeAcceptance": "BLOCKED: no share links, protection bypass or new deployments attempted"
+  },
+  "remaining": [
+    "owner public identities and treasury proof",
+    "exact final reproducible owner executable/funding",
+    "genuine Phantom approval/submission/settlement",
+    "protected hosted current-candidate acceptance",
+    "separate deployment/pilot/public-release authorizations"
+  ]
+}

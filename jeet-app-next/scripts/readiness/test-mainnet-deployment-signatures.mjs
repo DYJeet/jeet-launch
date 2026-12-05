@@ -37,7 +37,7 @@ test('public-file CLI prepares and assembles the reviewed batch while owner CLI 
   await writeFile(quote,json(f.quote));await writeFile(elf,f.binary);
   const run=args=>execFileSync(process.execPath,['--experimental-strip-types','scripts/readiness/mainnet-deployment-files.mjs',...args],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
   const summary=JSON.parse(run(['batch',quote,elf,source,'0',batchFile])),batch=JSON.parse(await readFile(batchFile,'utf8'));
-  assert.equal(summary.batchSha256,deploymentBatchHash(batch));const paths=[];
+  assert.equal(summary.batchSha256,deploymentBatchHash(batch));const approval=join(root,'approval.json');run(['approval',quote,source,String(f.quote.funding.deploymentPayerConservativeGrossLamports),approval]);assert.equal(JSON.parse(await readFile(approval,'utf8')).authorized,false);const paths=[];
   for(const role of ['payer','buffer']){const path=join(root,role+'.json');await writeFile(path,json(signDeploymentBatch(batch,f.keys[role],summary.batchSha256)));paths.push(path);}
   run(['assemble',batchFile,summary.batchSha256,wire,...paths]);assert.equal(JSON.parse(await readFile(wire,'utf8')).authorizedToBroadcast,false);
   assert.throws(()=>run(['assemble',batchFile,summary.batchSha256,wire,...paths]));

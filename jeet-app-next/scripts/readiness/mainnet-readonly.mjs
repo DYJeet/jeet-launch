@@ -185,7 +185,7 @@ async function verifyReleaseControl(rpc, program, mode) {
   return { kind: 'finalized release-control verification', program, control, mode: bytes[9], observedSlot: result.context.slot };
 }
 
-async function preflight(rpc, [commit, challenge, signatures, artifact, expectedHash, capacity]) {
+export async function preflight(rpc, [commit, challenge, signatures, artifact, expectedHash, capacity]) {
   const identity = verifyCeremony(JSON.parse(await readFile(challenge, 'utf8')), JSON.parse(await readFile(signatures, 'utf8')), commit);
   assert.match(expectedHash, /^[a-f0-9]{64}$/);
   assert(!PREVIEW_ARTIFACTS.has(expectedHash), 'A fixture or Devnet artifact is not a Mainnet candidate.');

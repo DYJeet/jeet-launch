@@ -2,7 +2,7 @@
 
 ## Current execution evidence — December 5, 2026
 
-The owner continues to defer key setup. No Mainnet deployment, public-chain transaction, SOL spending, public-write activation or hosting deployment was performed. The approved treasury and 65/35 curve split remain unchanged. `c1d04cb613e9fa2c9526b19ae422915200d0596c` records the verified executable/lifecycle milestone; subsequent signing-tool changes are tracked by this file's Git commit.
+The owner has requested consolidated key setup; public owner roles remain pending. No Mainnet deployment, public-chain transaction, SOL spending, public-write activation or hosting deployment was performed. The approved treasury and 65/35 curve split remain unchanged. `c1d04cb613e9fa2c9526b19ae422915200d0596c` records the verified executable/lifecycle milestone; subsequent signing-tool changes are tracked by this file's Git commit.
 
 | Requirement | Current result | Evidence / remaining gate |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ The owner continues to defer key setup. No Mainnet deployment, public-chain tran
 | On-chain containment | PASS on exact fixture locally | 30 SBF simulations across modes 0/1/2 plus actual signed local control transitions. Claim/sell handler reachability is distinct from successful redemption, which has separate lifecycle evidence. |
 | Updated application | PASS on local HTTPS | Production Next build, signed-wire/origin/closure checks, real local SQLite, Chromium desktop/mobile emulation with synthetic Wallet Standard reader. Not hosted or genuine Phantom signing. |
 | Durable hosted backend | Prior PASS retained | Authentication/isolation plus December 3 forced restart, persistence, 60-client limit and 240-global limit. Normal Worker restored; December 4 authenticated health passed. No Worker change requires a repeat. |
-| Owner-local loader signing preparation | PASS with synthetic encrypted keys | Exact-message reconstruction, review-hash binding, separated signers, signature/wire assembly and hosted-key-use rejection. No owner key used; no sender enabled. |
+| Owner-local loader signing/broadcast preparation | PASS with synthetic keys and mock RPC | Exact-message reconstruction, review-hash binding, separated signers, signature/wire assembly and hosted-key-use rejection. No owner key used; no sender enabled. |
 | Fee and rent quotation | PASS as synthetic planning reference | Mainnet read-only quote saved separately; 2.869562360 SOL conservative combined reference, including temporary buffer and closed control, excludes pilot/operating costs. Not final funding request. |
 | Final owner executable and authority provenance | PENDING owner public roles/proofs | Owner-local setup remains deferred; no cloud synthetic key may become a production identity. Final build, replay and refreshed exact funding must follow those roles. |
 | Genuine installed Phantom | PARTIAL | Connection/rejection owner-confirmed PASS. Approval/submission/finalized settlement/balances require public Devnet wallet and a separately authorized bounded test. |
@@ -134,3 +134,9 @@ The report prices the exact 2,400 JEETTEST buy, estimates account rent and requi
 Sources: [Solana program deployment](https://solana.com/docs/core/programs/program-deployment), [Raydium CPMM source](https://github.com/raydium-io/raydium-cp-swap/blob/master/programs/cp-swap/src/lib.rs), [verified Devnet upgrade](../artifacts/readiness/controlled-upgrade/independent-finalized-verification.json), [finalized Devnet trade receipts](../artifacts/public-beta/post-upgrade-acceptance-162ad9f/independent-finalized-verification.json).
 
 The offline [unsigned deployment-message planner](MAINNET-DEPLOYMENT-MESSAGES.md) now prepares atomic initialization/deployment, measured upload chunks, checked authority handoff and phase-specific buffer recovery. It remains unsigned and unpriced; final owner identities and local loader execution are required before deployment approval.
+
+## Owner execution handoff update
+
+The owner has now requested identity setup. Follow [OWNER-FINAL-SETUP.md](OWNER-FINAL-SETUP.md), which consolidates the four permanent identities, temporary upload signer, encrypted backups, treasury control proof and genuine Phantom settlement gates. Public addresses are the next necessary owner input. No secret may enter the engineering environments.
+
+New bounded broadcasting/loopback proof integration passed 21 targeted Node checks, three Python ceremony regressions, and synthetic desktop/mobile proof-page browser acceptance with normal web security enabled. The alternative Chromium package defaulted to disabling web security, which omitted Origin; those flags were removed from the browser test rather than weakening the server. The 285-transaction rehearsal and previously passed migration/containment suites were not repeated. The existing protected Vercel Preview was reconfirmed READY; protected runtime acceptance remains blocked without an authorized access path. Workers were unchanged, so prior persistence/restart/quota evidence remains applicable. See `owner-execution-integration-2026-12-05.json` and `owner-proof-browser-2026-12-05.json`.

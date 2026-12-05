@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "Owner-local proof page; synthetic injected provider and software detached signature only",
+  "browserVersion": "153.0.8010.0",
+  "desktop": true,
+  "mobileEmulation": true,
+  "publicBlockchainTransactions": 0,
+  "ownerKeysUsed": false,
+  "genuinePhantomAcceptance": false,
+  "normalBrowserWebSecurity": true
+}

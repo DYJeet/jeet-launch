@@ -175,6 +175,8 @@ def sign_challenge(role, challenge, expected_commit):
 
 
 def main():
+    if any(os.environ.get(name) for name in ("CODESPACES", "CI", "VERCEL")) or str(Path.cwd()).startswith(("/workspace/", "/workspaces/")):
+        raise SystemExit("Owner key operations must run on your local Chromebook, never a cloud workspace.")
     os.umask(0o077)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     parser = argparse.ArgumentParser(description=__doc__)

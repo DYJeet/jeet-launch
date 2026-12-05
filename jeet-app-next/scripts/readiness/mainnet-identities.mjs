@@ -54,26 +54,29 @@ export function verifyRoleSignature(signer, message, signature) {
   return verify(null, wrapped, publicKey, signature) || verify(null, utf8.encode(message), publicKey, signature);
 }
 
-export function verifyCeremony(ceremony, signatures, sourceCommit, now = Date.now()) {
+export function validateCeremony(ceremony, sourceCommit, now = Date.now()) {
   assert.equal(ceremony.version, 1, 'Unknown ceremony version.');
   assert.match(sourceCommit, /^[a-f0-9]{40}$/);
   assert.equal(ceremony.sourceCommit, sourceCommit, 'Proof is bound to another source commit.');
   assert.match(ceremony.nonce, /^[a-f0-9]{64}$/);
-  const issued = Date.parse(ceremony.issuedAt);
-  const expires = Date.parse(ceremony.expiresAt);
+  const issued = Date.parse(ceremony.issuedAt), expires = Date.parse(ceremony.expiresAt);
   assert(issued <= now && now < expires && expires - issued === ttl, 'Ceremony proof is outside its validity window.');
   assert.deepEqual(ceremony.addresses, identities(roles.slice(0, 4).map(role => ceremony.addresses[role])));
+  for (const role of roles) assert.equal(ceremony.messages[role], statement(ceremony, role), 'Displayed message differs for ' + role);
+  return { addresses: ceremony.addresses, sourceCommit, nonce: ceremony.nonce, expiresAt: ceremony.expiresAt };
+}
+
+export function verifyCeremony(ceremony, signatures, sourceCommit, now = Date.now()) {
+  const result = validateCeremony(ceremony, sourceCommit, now);
   assert.equal(Object.keys(signatures).length, roles.length, 'Provide exactly one signature per ceremony role.');
   for (const role of roles) {
-    const message = statement(ceremony, role);
-    assert.equal(ceremony.messages[role], message, 'Displayed message differs for ' + role);
     const base58 = signatures[role];
     assert.match(base58 ?? '', /^[1-9A-HJ-NP-Za-km-z]{64,88}$/, 'Expected a base58 Ed25519 signature for ' + role);
     const signature = getBase58Encoder().encode(base58);
     assert.equal(signature.length, 64, 'Unexpected signature length for ' + role);
-    assert(verifyRoleSignature(ceremony.addresses[role], message, signature), 'Invalid key-control signature for ' + role);
+    assert(verifyRoleSignature(ceremony.addresses[role], ceremony.messages[role], signature), 'Invalid key-control signature for ' + role);
   }
-  return { addresses: ceremony.addresses, sourceCommit, nonce: ceremony.nonce, expiresAt: ceremony.expiresAt };
+  return result;
 }
 
 async function main() {

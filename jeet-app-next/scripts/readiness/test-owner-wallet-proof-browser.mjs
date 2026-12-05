@@ -1,0 +1,16 @@
+// Local browser fixture only. Cannot connect to an installed owner wallet or send a transaction.
+import assert from 'node:assert/strict';import {generateKeyPairSync,sign} from 'node:crypto';import {mkdtemp,rm,writeFile} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';
+import {chromium} from 'playwright';import {getAddressDecoder} from '@solana/kit';import {makeCeremony} from './mainnet-identities.mjs';import {startOwnerWalletProof} from './owner-wallet-proof.mjs';
+const keys=Array.from({length:4},()=>generateKeyPairSync('ed25519')),entries=keys.map(k=>getAddressDecoder().decode(k.publicKey.export({type:'spki',format:'der'}).subarray(-32))),commit='a'.repeat(40),challenge=makeCeremony(commit,entries),dir=await mkdtemp(join(tmpdir(),'jeet-synthetic-proof-browser-'));
+const rejected=[];let browser;const {server,origin}=await startOwnerWalletProof({challenge,sourceCommit:commit,outputDirectory:dir,port:0,hostname:'127.0.0.1',onRejected:message=>rejected.push(message)});
+try{
+ browser=await chromium.launch({headless:true,executablePath:process.env.JEET_CHROMIUM_BIN??'/usr/bin/chromium',args:process.env.JEET_CHROMIUM_ARGS_JSON?JSON.parse(process.env.JEET_CHROMIUM_ARGS_JSON).filter(arg=>!['--disable-web-security','--allow-running-insecure-content','--disable-site-isolation-trials'].includes(arg)):['--no-sandbox']});
+ const page=await browser.newPage({viewport:{width:1365,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+ let calls=0;await page.exposeFunction('syntheticProofSign',bytes=>{assert(Buffer.from(bytes).equals(Buffer.from(challenge.messages.containmentAuthority)));calls++;return Array.from(sign(null,Buffer.from(bytes),keys[1].privateKey));});
+ await page.addInitScript(({address})=>{window.phantom={solana:{isPhantom:true,publicKey:{toString:()=>address},connect:async()=>({publicKey:{toString:()=>address}}),signMessage:async bytes=>({signature:Uint8Array.from(await window.syntheticProofSign(Array.from(bytes)))})}};},{address:entries[1]});
+ await page.goto(origin);await page.getByRole('button',{name:'Connect installed Phantom'}).click();await page.getByRole('button',{name:'Sign this control-proof message'}).click();await page.getByRole('status').filter({hasText:/./}).waitFor({timeout:8000});assert.match(await page.getByRole('status').innerText(),/Verified public signature saved locally/,JSON.stringify(rejected));assert.equal(calls,1);assert.deepEqual(errors,[]);
+ await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ const report={status:'PASS',scope:'Owner-local proof page; synthetic injected provider and software detached signature only',browserVersion:browser.version(),desktop:true,mobileEmulation:true,publicBlockchainTransactions:0,ownerKeysUsed:false,genuinePhantomAcceptance:false,normalBrowserWebSecurity:true};
+ if(process.env.JEET_OWNER_PROOF_BROWSER_REPORT)await writeFile(process.env.JEET_OWNER_PROOF_BROWSER_REPORT,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(JSON.stringify(report));await page.close();
+}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));await rm(dir,{recursive:true,force:true});}
