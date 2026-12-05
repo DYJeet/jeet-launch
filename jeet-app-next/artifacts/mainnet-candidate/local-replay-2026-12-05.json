@@ -1,0 +1,581 @@
+{
+  "positive": [
+    "init: exact 1/59.4/39.6 partition and curve-PDA migration custody",
+    "prospective graduation terms recorded before first trade",
+    "buy: exact quote/payment/fees, gross receipts, reserve and supply",
+    "sell: exact quote/payment/fees, gross receipts, reserve and supply",
+    "buy: exact quote/payment/fees, gross receipts, reserve and supply",
+    "sell: exact quote/payment/fees, gross receipts, reserve and supply",
+    "buy: exact quote/payment/fees, gross receipts, reserve and supply",
+    "concurrent permissionless graduation permits exactly one pool deposit and burn",
+    "real atomic custody migration, exact pool reserves, entire initial LP burn and source cleanup",
+    "post migration fee beneficiary claim 1",
+    "exact SOL and token conservation across buys, sells, migration and fee withdrawals",
+    "actual post graduation AMM buy/sell preserve supply and burned LP",
+    "init: exact 1/59.4/39.6 partition and curve-PDA migration custody",
+    "buy: exact quote/payment/fees, gross receipts, reserve and supply",
+    "sell: exact quote/payment/fees, gross receipts, reserve and supply",
+    "opening-phase rejection leaves redemption funded and executable",
+    "one transaction revokes both authorities and records prospective terms before trading",
+    "init: exact 1/59.4/39.6 partition and curve-PDA migration custody",
+    "buy: exact quote/payment/fees, gross receipts, reserve and supply",
+    "buy: exact quote/payment/fees, gross receipts, reserve and supply",
+    "buy: exact quote/payment/fees, gross receipts, reserve and supply",
+    "sell: exact quote/payment/fees, gross receipts, reserve and supply",
+    "enabled ordinary cap window cannot be bypassed through graduation",
+    "init: exact 1/59.4/39.6 partition and curve-PDA migration custody",
+    "buy: exact quote/payment/fees, gross receipts, reserve and supply",
+    "sell: exact quote/payment/fees, gross receipts, reserve and supply",
+    "unopted older V5 redemption rights remain unchanged"
+  ],
+  "rejections": [
+    {
+      "label": "initialization zero quantum",
+      "code": 1503,
+      "signature": "3mWeB3Mukt4VGc3SmurP4PmrCViuPGuiSQHBPaKWdChHxHMotvkmcKRAKudqS3MMBAxqnR76pALP3EZUSdHbs9C1",
+      "slot": 44
+    },
+    {
+      "label": "initialization zero starting price",
+      "code": 1503,
+      "signature": "2PcHXT7cuiFhVKRoF22trU19vPMoxEwoBSnc123nnyBU2yPo35UFpNH3cVCjbbxdW8MDDgugHrRH7ecDozn6uM2p",
+      "slot": 45
+    },
+    {
+      "label": "initialization falling curve",
+      "code": 1503,
+      "signature": "5qMNnGAeGHdojMgM5XcHYzU2hsKFXFKCDc4L4GZMgsz8MygCyKYbNKQSYkpt7PQJvoCEjWjGKbSvGULweyNFkG8b",
+      "slot": 46
+    },
+    {
+      "label": "initialization inventory partition mismatch",
+      "code": 1503,
+      "signature": "9itV2DwsjCh1Y5ydrfRoBbHXMVSirxmpU4Y29qWDursyPu7EeTUuBxyuXhQ77Z87Sg4MNLkVAynxKhv6jrV7P84",
+      "slot": 47
+    },
+    {
+      "label": "initialization zero migration inventory",
+      "code": 1503,
+      "signature": "28W1NhxffM2JXj8A8tT2dcG8XA13GiTr98BvCwaFrJLyFzg4J34LskwpsFGGcShgt9osyoA41A17DzhJ9yne9eYV",
+      "slot": 48
+    },
+    {
+      "label": "initialization zero protected duration",
+      "code": 1202,
+      "signature": "4AgxkPRWSfRJeHcGTv4BK5pxDgYAF5h7hJirA4RfB773UE6diHDQ5s7MddpbMa8bxGRfdcidXZWZbp7pJn9HoLLZ",
+      "slot": 49
+    },
+    {
+      "label": "initialization reserve overflow",
+      "code": 1507,
+      "signature": "5Hr6yVUmC8BZLj4EvUJoiQAzwhrk5UJZrUxQdaGy1yVhQ3Gq9f2vQkC8m483Ypye38rZQwHmADf2ZSeQQDcEofwT",
+      "slot": 50
+    },
+    {
+      "label": "trading requires revoked mint/freeze authorities",
+      "code": 1501,
+      "signature": "5DyyY5SYMbAcsddLbsHSTK1SScY8yPiuiLmzhkdgqWuL9QikXJdoJLEckx4i2oitBLx3iVjLGcjehYjJj2QYR1pQ",
+      "slot": 52
+    },
+    {
+      "label": "only immutable creator can accept prospective terms",
+      "code": 1602,
+      "signature": "4wZAdgs6NaDC8qtpNk1P2XtBdxNFHttSbmYufB5jkXhBtWiP2AorZSCKug9qBfoCRMBowZ9MVd9jbpGHNCsm8JwQ",
+      "slot": 57
+    },
+    {
+      "label": "price continuity outside disclosed tolerance",
+      "code": 1605,
+      "signature": "2oZyn66WYHGiDNseFJtkfkUVqpvPNGo6XzBuV4BgyngwMCJxVGpHm9eGWPbV6pSAmJydiY8Nj3TFMjcEEtxzd7sA",
+      "slot": 58
+    },
+    {
+      "label": "not completed",
+      "code": 1603,
+      "signature": "4CwQVbyie8V5ZhquHdNuGhnFtST394gd1f958511u9Ww2togTKtKZrUbdFEvXgnDZVG4kkChtPXcY3AeuahXDXkL",
+      "slot": 60
+    },
+    {
+      "label": "malformed graduation encoding",
+      "code": 1600,
+      "signature": "3yt5YjbMQiv3xWumVhC4mZH4QHwAYqYLaFzcnGPaFxVUHsEeeWBBpPVt4dtVQ6TPPqKimFLYAc4rZiauyGuEZEmg",
+      "slot": 61
+    },
+    {
+      "label": "missing graduation caller signer",
+      "code": 1602,
+      "signature": "4EiVDNiM2NqeHGyvG3axDkWMD1dLpxkkWGofoJqvyqgW8AU7tnVx5wHW7RcpMLEct6WeypKHbSRmAspLu1sNiGT9",
+      "slot": 62
+    },
+    {
+      "label": "terms cannot be replaced after trading",
+      "code": 1604,
+      "signature": "2kt76XZfLPJkkFD6fCe5BUZXBrj3tVXm3DkPjPaQ8QLdy6QZRP4bB7zkDHMmZSN7qgmzNQ2AdmtCwC18xrgabUSB",
+      "slot": 67
+    },
+    {
+      "label": "stale completion state",
+      "code": 1604,
+      "signature": "49npJNGd9mnhUPAWBjRiUHDQq6roEpW7SczKp7aTVbcJTxTtmPPr1qsFij9EHFfdPYJrxB4fiXm7B16QGhKFKRKg",
+      "slot": 70
+    },
+    {
+      "label": "inadequate compute budget cannot partially graduate",
+      "code": "compute",
+      "signature": "3hnQQ7Sqprnm6v5sH5Ta1VH96hiE1wMUsC6TSBpJX6L8beTTqdMCTGUTen7Y2yHiG91WxfA9J4jUY7P7p4gSdvyH",
+      "slot": 71
+    },
+    {
+      "label": "insufficient setup budget rolls back account creation",
+      "code": 1606,
+      "signature": "2NuPBbUw8HWnSrv24STop4QEnk93rK8cpThwwyiPjbjZmcehvMqnxbiLfnHs7BVFesWgMiM7H4jx9t31KJXxtYAt",
+      "slot": 72
+    },
+    {
+      "label": "failed AMM setup CPI preserves backing and custody",
+      "code": 1,
+      "signature": "zE9DpM719LFKmsns3338SWVQXcJot5VDU2r5mXxPMo74T9yTEWYbFBKkatknFUz1JqiwLFiy2vgJbZWr6HHwjc3",
+      "slot": 73
+    },
+    {
+      "label": "substituted graduation account 7",
+      "code": 1601,
+      "signature": "7yNqHvvghGj9UwpFV6b1VPfrxP5Lso3FXLvFLDerWcZd8k1LBr2KqjginMJRY9fPZFruDbkkQbnae7vCN4C7Um2",
+      "slot": 78
+    },
+    {
+      "label": "substituted graduation account 8",
+      "code": 1601,
+      "signature": "57BRrnotsHttCifJT2LUft1YJM8ojyM8RZTYjxqfarHSt3NJm7hAYWgSTQURRug2uExNQndeZEQG4mVN1YoZtNah",
+      "slot": 79
+    },
+    {
+      "label": "substituted graduation account 9",
+      "code": 1601,
+      "signature": "5QdPjG6SvPuPqfTpgmEg9da7CydjUE1qG4hbJSE7YqPGMs7sYqycDnyyL83tdK8Uv1d6DusPCFgnhkagjWiwRWuf",
+      "slot": 80
+    },
+    {
+      "label": "substituted graduation account 10",
+      "code": 1601,
+      "signature": "2ipii2waYE2LaxsXAw7aFEsMS5q77PWVdYi8aA2EzJnC6qGJqHX5Eai7PdniN9nTgPKwvKz2Sk9WupFEaDxMkvyB",
+      "slot": 81
+    },
+    {
+      "label": "substituted graduation account 11",
+      "code": 1601,
+      "signature": "66SgPcupBFestJ5d6DdKCiw4YipwM4pvaPaXKJPseqTE8ydxkMeava2uB8nopdshU2j1v44aRSp3RPHRq6iYvtHk",
+      "slot": 82
+    },
+    {
+      "label": "substituted graduation account 13",
+      "code": 1601,
+      "signature": "1uWLtVaRxfReP6G6eFc6KUorHo4aYvZbRQD54X5k3NSLpZHHVEh8iTreEeua7fgad3RTs3pj9CFfXh14QWS8VAB",
+      "slot": 83
+    },
+    {
+      "label": "substituted graduation account 14",
+      "code": 1601,
+      "signature": "4bAhK1LCHvWCSDhywFZpB2o1n3uxLNKEZqMPhEfqXgugoWtj84YricX3hJxbtvNvavDaSagZVhVxbymydb5rFcDX",
+      "slot": 84
+    },
+    {
+      "label": "substituted graduation account 15",
+      "code": 1601,
+      "signature": "4qvTkbdCTumaX8DcQGNbZdNkxswcmenMKd6J2BzFEEJopqxjDBzVRnBBWeWgTcRpzwfqLUfPyuKV7sW5MuvaJugG",
+      "slot": 85
+    },
+    {
+      "label": "substituted graduation account 16",
+      "code": 1601,
+      "signature": "5evBzFdXhGby4pGGwvV8YxnjsawLFnpzHt2xFrpYBLoEdb52fvgjobaEBhMR5ueHNyydNxW6DLuDstp8Dbbv2Fbb",
+      "slot": 86
+    },
+    {
+      "label": "substituted graduation account 17",
+      "code": 1601,
+      "signature": "4C5YeWAzrftY5K5Q8GFy9eXVYpgSw28UQ94gNzFQudRo84THWupoAP9JSQesDUJ7vUW6Cot7wKJW5cYtvSy2R973",
+      "slot": 87
+    },
+    {
+      "label": "substituted graduation account 18",
+      "code": 1601,
+      "signature": "PbpayfBQoYS9myzydqHzNk1bpsVdLa9JeGGVC6tiFooq5sfLWyJFwCMzjZP7HfYGcvqL1JpW6QjqadgjvA2iBZG",
+      "slot": 88
+    },
+    {
+      "label": "substituted graduation account 19",
+      "code": 1601,
+      "signature": "4PA7GgMais82KYhzmZNE3RrAyB7eVo3sUama91VLrDUFyE62HYNN7XBjcAzM79THHSX4xgqmvq1VMkPscwi4ZnXX",
+      "slot": 89
+    },
+    {
+      "label": "substituted graduation account 20",
+      "code": 1601,
+      "signature": "3CkphuwiTGMyGst7gSBYhD6r3CkUNPWC4JBNLB6WqqB4E4uLrQgVRq1Xxbb39JcPviE4vKbDRsWGnfc8NfiixqBz",
+      "slot": 90
+    },
+    {
+      "label": "substituted graduation account 25",
+      "code": 1601,
+      "signature": "2rhCSzxGthijXAyzKxKrNFAfFFPGkPDNfHqdEZrV53rP3KpWheBZ4uR9uf3F8c3kWjaQkqjUT5dWD2HhBQcMFWT7",
+      "slot": 91
+    },
+    {
+      "label": "second migration in same transaction rolls back first migration",
+      "code": 1609,
+      "signature": "4UJ3guJX3mXePVDYvgS795thsJ3gcydvVFBtacdgyLFQuGhScMvFLRak6CgmtHBHpCrGZ3jVSFbgHZ3uXRteSX8h",
+      "slot": 92
+    },
+    {
+      "label": "concurrent migration loser cannot repeat the economic transition",
+      "code": 1609,
+      "signature": "39FuzkKVrThiL6ZueXxuB9g32v9ppaZUHCsaK9RamjjKSFiTedEU9qhnUpRFS7bG7mxEJHY7TiDVBVi8hVGZxAHg",
+      "slot": 94
+    },
+    {
+      "label": "duplicate migration",
+      "code": 1609,
+      "signature": "5T3d41ceUvZLJ5ZgTqK3zpifiUFKp3sPFZbYH1hgPDeomJ2gbXKmDoc8Pq6s2L1B5moa8kdqA5bAQwv6oYMzpgQr",
+      "slot": 95
+    },
+    {
+      "label": "post migration buy quote",
+      "code": 1609,
+      "signature": "BZaX5Qi234Vwdv2U5xcCFsabDhE7wXeyPwkjrvhjKwvXGt9A64gSrXp6Nc846jKDLpmYyXmhj9stkfK39HFbyTF",
+      "slot": 96
+    },
+    {
+      "label": "post migration redemption quote",
+      "code": 1609,
+      "signature": "3SiHsHs5ESEfrmiWT1EeKL12rtgRRoaaDSGzyKHXv91teMz17rQmNTi64g7USzmiuXCLzqP6dDvGUKQeT6gHEVih",
+      "slot": 97
+    },
+    {
+      "label": "post migration buy",
+      "code": 1609,
+      "signature": "3KTD8Cj3q79WaRDxiuLH2BNHErtL4ghdmQ8maGp2gATkgSfSsR4Uwx7EDcuQGrJairexuk9rvwfaZKC6vCFJwNGn",
+      "slot": 98
+    },
+    {
+      "label": "post migration sell",
+      "code": 1609,
+      "signature": "3KbJi66LRXabSGAxcU3Bh8TQPU1J2ynUTrGWn2jNqDejQMrXFCAYzsBnyGJJYic6E8G4ZyaiWaqHDond9ozHaDYA",
+      "slot": 99
+    },
+    {
+      "label": "unauthorized post migration fee claim 0",
+      "code": 1304,
+      "signature": "4vSMQUJ4Tu2938V8uFu5655g3cezHfDBYHnR69krh3WVQTyHsTxDHE8VJtCFGFmN9gRCPsQ7oWtf2xh7AsMKgNwY",
+      "slot": 100
+    },
+    {
+      "label": "unauthorized post migration fee claim 1",
+      "code": 1304,
+      "signature": "3r1mXz2xWEHq7A6oKUcpJ6hpRsqibo1QVddwBUtEb8bhYJJPGZCb73FS7RQ3H6yLysc86NVLKgtkR7TZfhVieGzc",
+      "slot": 101
+    },
+    {
+      "label": "duplicate post migration fee claim 1",
+      "code": 1307,
+      "signature": "2bCyaYYCvZ99bXY1cypTwFdYGRbju6MMsA1yNmfiyy8fnaphxYkpsRqNstdQXGdxNJkq7m66iJVjaqHeDtkEQVY9",
+      "slot": 103
+    },
+    {
+      "label": "trading requires revoked mint/freeze authorities",
+      "code": 1501,
+      "signature": "381XG2nDmEaX8iPeRecPDRo8sfs4TpuH72Whn3HRYg8uFb7hojMU6DpmFQRStYkyKkmXXVjt1pMg4kEf2U1jr3w2",
+      "slot": 113
+    },
+    {
+      "label": "graduation cannot bypass active protected opening",
+      "code": 1610,
+      "signature": "2HhVDNViQWnW51qd2Tv2ETYnbbJWQ2Z9zchHJD9MUjdpuvRaKaR5TjY98Nqz57gVdGYCnPFjywiw6Cb7fg8aDp2b",
+      "slot": 119
+    },
+    {
+      "label": "trading requires revoked mint/freeze authorities",
+      "code": 1501,
+      "signature": "66jceUU4Cjbsdnqp8bhMAaGmwx8mDsUHJMbGWGfP871Ne5m8wk7zJFDPMerfnzZqrQScvnqkbbcw2e7hA4z8EMgE",
+      "slot": 128
+    },
+    {
+      "label": "failed activation rolls back mint/freeze revocation",
+      "code": 1605,
+      "signature": "5dG7uYNkPtZetGgvfSJDyfvbNX4aFiiSde3sth5qE6dr34Jp22TQYa9fxzCAGYq3LF9iHPfMw3a3aoi81cugqkDH",
+      "slot": 129
+    },
+    {
+      "label": "graduation cannot bypass active cumulative wallet-cap phase",
+      "code": 1610,
+      "signature": "4xCwt3ZYbpLqNjsoRJVWYign2hnsq1o1ji1sABUxmiMDo8WWw3ZiwxKD68wunXQSqmajQdJAj58f8itDT2sKeGoR",
+      "slot": 140
+    },
+    {
+      "label": "trading requires revoked mint/freeze authorities",
+      "code": 1501,
+      "signature": "3LzA6qHNWV2rCRr7c6EiUHwWf3rxii8FXVvWSLD3ophj6JbEP8dJeCLraQG7rTSwgF627z4PwYBF9muTzANyyFkx",
+      "slot": 148
+    },
+    {
+      "label": "no retroactive redemption cutoff after a complete round trip",
+      "code": 1604,
+      "signature": "3tH8W6MifTLiLwedmYh2ZMQqnj7Gi8XVThcejotJcnFsbMtnAW3Sfq3zvbLYrUi75XzMxsPqMrbodsMsydacm2FA",
+      "slot": 155
+    }
+  ],
+  "trades": [
+    {
+      "mint": "D2xs24ZCcu6nxPs6UFvsARfM8yhcUyaZYvmjWAhe3NFh",
+      "raw": "11317",
+      "platform": "75",
+      "creator": "39",
+      "user": "11431",
+      "sold": "0",
+      "reserve": "0",
+      "amount": "200",
+      "sequence": "0",
+      "rawIn": "0",
+      "rawOut": "0",
+      "sell": false,
+      "signature": "V8mBoFaEjYxjNNrmn5hSuHwCm19b7w2B5T7JiAh5tuSGx1BVHrhrh2nbk2hHp5LpaMGHBVV3mtHrD1W27gGSVke"
+    },
+    {
+      "mint": "D2xs24ZCcu6nxPs6UFvsARfM8yhcUyaZYvmjWAhe3NFh",
+      "raw": "2717",
+      "platform": "18",
+      "creator": "10",
+      "user": "2689",
+      "sold": "200",
+      "reserve": "11317",
+      "amount": "40",
+      "sequence": "1",
+      "rawIn": "11317",
+      "rawOut": "0",
+      "sell": true,
+      "signature": "59JHdmG9mkY4qvt3MeefLxRLVo5JD5nDMqa6hXctMasa3Lfp8a9NcZJTN7H4zZovasooHawnqYKn8Q5SHk1yDXMb"
+    },
+    {
+      "mint": "D2xs24ZCcu6nxPs6UFvsARfM8yhcUyaZYvmjWAhe3NFh",
+      "raw": "41592",
+      "platform": "270",
+      "creator": "146",
+      "user": "42008",
+      "sold": "160",
+      "reserve": "8600",
+      "amount": "434",
+      "sequence": "2",
+      "rawIn": "11317",
+      "rawOut": "2717",
+      "sell": false,
+      "signature": "w97wd8sVJ9ycJiswmQ1FF7roaz2AmPTb4nfasAqk2AF7Rqf8exUGVBzWgg3N2uqGr2nxxLjAUrQdJxvLLxNvkWz"
+    },
+    {
+      "mint": "D2xs24ZCcu6nxPs6UFvsARfM8yhcUyaZYvmjWAhe3NFh",
+      "raw": "126",
+      "platform": "1",
+      "creator": "1",
+      "user": "124",
+      "sold": "594",
+      "reserve": "50192",
+      "amount": "1",
+      "sequence": "3",
+      "rawIn": "52909",
+      "rawOut": "2717",
+      "sell": true,
+      "signature": "4yNbjjAER5AkRT88CkxP6imCq3aPdV1SVYR8fMFCNv2DZAAQarsffsRMSatQvbiboN17MrF14zNQURzWtXicfDxd"
+    },
+    {
+      "mint": "D2xs24ZCcu6nxPs6UFvsARfM8yhcUyaZYvmjWAhe3NFh",
+      "raw": "126",
+      "platform": "2",
+      "creator": "0",
+      "user": "128",
+      "sold": "593",
+      "reserve": "50066",
+      "amount": "1",
+      "sequence": "4",
+      "rawIn": "52909",
+      "rawOut": "2843",
+      "sell": false,
+      "signature": "iuXgqauc6ARwPuZ7T8umtbPeSuhRBZbYVjvsaRFjPbSuvKRFSut32cfXPY1gtHwg9w1ePBWXEhwG7hFQjqZxmdL"
+    },
+    {
+      "mint": "A1BtJVozgPYj8J4UjmEoEbEaCNG5oCpTPUGGtCLBk9Ui",
+      "raw": "50192",
+      "platform": "327",
+      "creator": "175",
+      "user": "50694",
+      "sold": "0",
+      "reserve": "0",
+      "amount": "594",
+      "sequence": "0",
+      "rawIn": "0",
+      "rawOut": "0",
+      "sell": false,
+      "signature": "7KPkYnxKM3Hr8B6iiKfEaXPk6RnFSCCgNRnEjAdaDpEEeKRpUrn98EDdrSQkEADkgvotAEvCk5j7eQNovME31r9"
+    },
+    {
+      "mint": "A1BtJVozgPYj8J4UjmEoEbEaCNG5oCpTPUGGtCLBk9Ui",
+      "raw": "126",
+      "platform": "1",
+      "creator": "1",
+      "user": "124",
+      "sold": "594",
+      "reserve": "50192",
+      "amount": "1",
+      "sequence": "1",
+      "rawIn": "50192",
+      "rawOut": "0",
+      "sell": true,
+      "signature": "XDsKvqHTiDLGSW7eXnF1Vc9cxowHggktqqAKEv3YyEGqmH16Ai1FB8G6f6Cr1qX11cUwyvKrVrB96bUR5bEdFBP"
+    },
+    {
+      "mint": "D9GYmCEQufkQ5ESP2JuntgFyCCEiZiJJ26SETdghvGpe",
+      "raw": "11175",
+      "platform": "73",
+      "creator": "39",
+      "user": "11287",
+      "sold": "0",
+      "reserve": "0",
+      "amount": "198",
+      "sequence": "0",
+      "rawIn": "0",
+      "rawOut": "0",
+      "sell": false,
+      "signature": "3JwvqqxtM5iHTojzJoMXxA56y16FvTgWQnDxYuewYxu3Wv9fAg3FBYWApzUFWUxq3YYQGBgkyeLH2ma3ZCwgUTKh"
+    },
+    {
+      "mint": "D9GYmCEQufkQ5ESP2JuntgFyCCEiZiJJ26SETdghvGpe",
+      "raw": "16731",
+      "platform": "109",
+      "creator": "59",
+      "user": "16899",
+      "sold": "198",
+      "reserve": "11175",
+      "amount": "198",
+      "sequence": "1",
+      "rawIn": "11175",
+      "rawOut": "0",
+      "sell": false,
+      "signature": "4rK8biDywZhWQpcFAAMEEsdBybd7eGCWWMBeaGiRYkEvyfCRfxhfscpqUx4NdTLS7gjuwucsG294gn5rbhi1t3UE"
+    },
+    {
+      "mint": "D9GYmCEQufkQ5ESP2JuntgFyCCEiZiJJ26SETdghvGpe",
+      "raw": "22286",
+      "platform": "145",
+      "creator": "78",
+      "user": "22509",
+      "sold": "396",
+      "reserve": "27906",
+      "amount": "198",
+      "sequence": "2",
+      "rawIn": "27906",
+      "rawOut": "0",
+      "sell": false,
+      "signature": "5vG7ksqocTMhAHj6uEebKgFUGVz8uoE533nsRG6oQzXmb7hjpEdThLntm7Ch2a3W5jFH6J2gn5CXw7XNeGCGbaP3"
+    },
+    {
+      "mint": "D9GYmCEQufkQ5ESP2JuntgFyCCEiZiJJ26SETdghvGpe",
+      "raw": "126",
+      "platform": "2",
+      "creator": "0",
+      "user": "124",
+      "sold": "594",
+      "reserve": "50192",
+      "amount": "1",
+      "sequence": "3",
+      "rawIn": "50192",
+      "rawOut": "0",
+      "sell": true,
+      "signature": "5A8HxWn5PyMLRvMhQBGrercXiknfUuQTGNUvo12t2SnFim8tDaKEybxMFjXveaw58SoWnvZd1evvAWMXsASW7KJ1"
+    },
+    {
+      "mint": "6fdmpYg81JK94wQhkJrfSFSGVXdzK9E1a5JpUoPZU4z8",
+      "raw": "42",
+      "platform": "1",
+      "creator": "0",
+      "user": "43",
+      "sold": "0",
+      "reserve": "0",
+      "amount": "1",
+      "sequence": "0",
+      "rawIn": "0",
+      "rawOut": "0",
+      "sell": false,
+      "signature": "3frfVoL1ENG3yjFcaGtrj4WPnUf86xHWjwf9v34jTft5EhMNQLCGFF7oJXjWehcvHzvvUgpg41ibzb28TVuYPvS6"
+    },
+    {
+      "mint": "6fdmpYg81JK94wQhkJrfSFSGVXdzK9E1a5JpUoPZU4z8",
+      "raw": "42",
+      "platform": "1",
+      "creator": "0",
+      "user": "41",
+      "sold": "1",
+      "reserve": "42",
+      "amount": "1",
+      "sequence": "1",
+      "rawIn": "42",
+      "rawOut": "0",
+      "sell": true,
+      "signature": "3ftiwqVPkL9sg5WeruteYUnhKAAqHowfHiB31xkGBbX1k2eW5r4EuhvJCUhjb6zn1HPfr54eNsVgWXGGeRrGEG4X"
+    }
+  ],
+  "conservation": [
+    {
+      "buyerExpenditure": "53567",
+      "sellerNet": "2813",
+      "migratedSol": "50192",
+      "platformFees": "366",
+      "creatorFees": "196",
+      "supply": "1000",
+      "creatorTokens": "10",
+      "buyerTokens": "594",
+      "poolTokens": "396"
+    }
+  ],
+  "transactions": [
+    {
+      "signature": "5dUxVwTAjFHrYwjxKkfivxWDq1KVdEb8M2wv14CWMr3ygHz2Ud7Gciaw8ReXUSc4WrXJabAZ51V5XXCdjsyXXzkv",
+      "computeUnits": 292369,
+      "transactionBytes": 1191,
+      "setupSpent": "190117440",
+      "proof": {
+        "mint": "D2xs24ZCcu6nxPs6UFvsARfM8yhcUyaZYvmjWAhe3NFh",
+        "curve": "AUiThjamYYtUyvZj7ZPVU399u42qguWa6KUVCehqHix2",
+        "ammProgram": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+        "config": "D4FPEruKEHrG5TenZ2mpDGEfu1iUvTiqBxvpU8HLBvC2",
+        "migrator": "HJtFGmBdpqex29gjcLAE5b3HaPtMM6MXu4V62Yo95NG2",
+        "pool": "GkRXAMD3x2CN5ozT1xZP4YJP8GxPpMeVPwyPwxbigXZr",
+        "solDeposited": "50192",
+        "tokensDeposited": "396",
+        "lpBurned": "4358",
+        "maxPriceGapBps": 60,
+        "createdSlot": "59",
+        "migratedSlot": "94",
+        "sequence": "6",
+        "migrated": true
+      }
+    }
+  ],
+  "postAmm": {
+    "creatorTokens": "10",
+    "buyerTokens": "591",
+    "poolTokens": "399",
+    "totalSupply": "1000",
+    "buyerWrapped": "10157",
+    "poolWrapped": "50035",
+    "totalWrapped": "60192",
+    "lpSupply": "0"
+  },
+  "activations": [
+    "2xqsAUrRCESJNzp8qJwWHuPCAdAuU9xUDWio2SPFWifDp4kaeHmnoriFV4x6ELLrAKJf6h1xm4D4GNMZ4npNM3Ka"
+  ],
+  "completed": true,
+  "network": "local validator replay using Mainnet CPMM and fixture JeeT identities",
+  "jeetSbfSha256": "00791e0a881adc3db5d4ad8ccdad93bbf828623ea183f2f91d062bb123d74b90",
+  "ledger": "/tmp/jeet-graduation-0JJ6JV",
+  "sourceCommit": null,
+  "ammFixture": "/home/codespace/.config/jeet-launch-mainnet-read-preview/replay-inputs-5fecb81/raydium-cpmm.so",
+  "sbfSha256": "c383e1c5b1f578f3d1bf42f12360fca67225b9adda0f3b6c293ad0d6b966818d"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "sourceTree": "287c85201150d9abec0fc40eef5d06666222fd19",
+  "browserVersion": "153.0.8010.0",
+  "scope": "Built local HTTPS candidate, synthetic Mainnet RPC and disposable software signatures; real local SQLite backend",
+  "checks": [
+    "Exact staged candidate builds with a complete synthetic private pilot profile",
+    "Built server validates exact artifact, permits synthetic owner simulation and forwards only genuinely signed fixture wire to local RPC",
+    "Closed control blocks new exposure and uploads while ordinary redemption reaches local simulation; foreign origins fail",
+    "Desktop and mobile emulation render operational creation, real-SOL warning and no overflow/hydration errors; no server fixture credential appears in HTML"
+  ],
+  "realSolanaRequests": 0,
+  "publicBlockchainTransactions": 0,
+  "ownerWalletUsed": false,
+  "hostedDeployments": 0,
+  "hostedProtectedAcceptance": "BLOCKED: no share links or deployment-protection bypass attempted",
+  "logs": "/tmp/jeet-pilot-http-sfnwGR"
+}
