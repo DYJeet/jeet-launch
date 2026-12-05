@@ -1,0 +1,18 @@
+{
+  "status": "PASS_NATIVE_SBF_PENDING",
+  "recoveredOn": "2026-12-05",
+  "baseCommit": "6d06d9732e7a8b027920d3b507c9faf2c5e95cca",
+  "scope": "Host-native Mainnet profile with synthetic identities; actual SBF linkage and loader acceptance pending",
+  "nativeTestsPassed": 21,
+  "nativeTestsFailed": 0,
+  "program": "G9dBv6rvtg96ua1B1cAcGQh4fRikq8xA3GMgbydR3Cts",
+  "containmentAuthority": "5UwSfSBZDPuFZP1MoSiqzisfXZmdiE5xhqmgLi6B1mG5",
+  "sourceSha256": {
+    "programs/launch-custody/src/lib.rs": "a7bf30cc49bc298862102c92bab8f51fa0b5a9876713c18d07f15e4c50083668",
+    "programs/launch-custody/src/release_identity.rs": "a3d6782f7d80a51355a83579ba49db8de7cdf453567ebd3efbecced99ad28f9e"
+  },
+  "publicBlockchainTransactions": 0,
+  "originalLog": "synthetic-functional-pilot-20261204/native-release-record.log",
+  "typescriptTargetedTestsPassed": 15,
+  "typecheck": "PASS"
+}

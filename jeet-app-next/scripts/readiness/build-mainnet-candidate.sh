@@ -18,6 +18,7 @@ done
 
 output="$1"
 source_commit="$(git rev-parse HEAD)"
+build_app="$PWD"
 if [[ -n "$(git status --porcelain --untracked-files=all -- .)" ]]; then
   echo 'Build from a clean project checkout.' >&2
   exit 1
@@ -46,16 +47,20 @@ cp "$scratch/first/jeet_launch_custody.so" "$output/"
   cd "$output"
   sha256sum jeet_launch_custody.so > SHA256SUMS
   sha256sum -c SHA256SUMS
-  JEET_BUILD_SOURCE="$source_commit" node --input-type=module <<'NODE'
+  JEET_BUILD_APP="$build_app" JEET_BUILD_SOURCE="$source_commit" node --input-type=module <<'NODE'
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+const { assertMainnetReleaseIdentity } = await import(pathToFileURL(process.env.JEET_BUILD_APP + '/src/lib/mainnet-release-identity.ts').href);
 const bytes = readFileSync('jeet_launch_custody.so');
+const releaseIdentity = assertMainnetReleaseIdentity(bytes, process.env.JEET_MAINNET_PROGRAM_ID, process.env.JEET_MAINNET_CONTAINMENT_AUTHORITY);
 writeFileSync('build-manifest.json', JSON.stringify({
   sourceCommit: process.env.JEET_BUILD_SOURCE,
   program: process.env.JEET_MAINNET_PROGRAM_ID,
   containmentAuthority: process.env.JEET_MAINNET_CONTAINMENT_AUTHORITY,
   sha256: createHash('sha256').update(bytes).digest('hex'),
   byteLength: bytes.length,
+  releaseIdentity,
   profile: { feature: 'mainnet', builder: '4.4.0', platformTools: 'v1.57', arch: 'v0', matchingBuilds: 2 },
 }, null, 2) + '\n', { flag: 'wx' });
 NODE

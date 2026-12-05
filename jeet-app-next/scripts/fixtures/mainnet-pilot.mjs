@@ -1,4 +1,5 @@
 // Disposable identities and explicitly synthetic account/RPC data. Never wallet acceptance.
+import { mainnetReleaseIdentityBytes } from '../../src/lib/mainnet-release-identity.ts';
 import { createHash } from 'node:crypto';
 import { address, generateKeyPairSigner, getProgramDerivedAddress, getAddressEncoder } from '@solana/kit';
 export async function pilotFixture() {
@@ -6,7 +7,7 @@ export async function pilotFixture() {
  const program=programKey.address,loader=address('BPFLoaderUpgradeab1e11111111111111111111111'),encode=getAddressEncoder();
  const [programData]=await getProgramDerivedAddress({programAddress:loader,seeds:[encode.encode(program)]});
  const [control,bump]=await getProgramDerivedAddress({programAddress:program,seeds:['release-control']});
- const binary=Buffer.alloc(160,12);Buffer.from('7f454c46','hex').copy(binary);
+ const binary=Buffer.alloc(160,12);Buffer.from('7f454c46','hex').copy(binary);binary.set(mainnetReleaseIdentityBytes(program,owner.address),8);
  const hash=createHash('sha256').update(binary).digest('hex');
  const p=Buffer.alloc(36);p.writeUInt32LE(2);p.set(encode.encode(programData),4);
  const d=Buffer.alloc(45+binary.length+8);d.writeUInt32LE(3);d.writeBigUInt64LE(1n,4);d[12]=1;d.set(encode.encode(upgrade.address),13);d.set(binary,45);

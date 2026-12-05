@@ -1,6 +1,7 @@
 // Unsigned offline loader-v3 message construction only. No RPC, wallet, signing or submission.
 // ABI: https://docs.rs/solana-loader-v3-interface/latest/src/solana_loader_v3_interface/instruction.rs.html
 import assert from 'node:assert/strict';
+import { assertMainnetReleaseIdentity } from '../../src/lib/mainnet-release-identity.ts';
 import { createHash } from 'node:crypto';
 import { address, AccountRole, getAddressEncoder, getProgramDerivedAddress,
  createTransactionMessage, setTransactionMessageFeePayer, setTransactionMessageLifetimeUsingBlockhash,
@@ -23,7 +24,7 @@ export async function mainnetDeploymentPlan({binary,expectedHash,program,contain
  assert(binary.length>45&&binary.length<=10*1024*1024-45&&binary.subarray(0,4).toString('hex')==='7f454c46','Expected a bounded ELF.');
  assert.match(expectedHash,/^[a-f0-9]{64}$/);assert.equal(sha(binary),expectedHash,'Artifact hash differs.');
  const encode=getAddressEncoder();
- for(const key of [program,containmentAuthority,TREASURY])assert(binary.includes(Buffer.from(encode.encode(key))),'ELF omits a compiled identity.');
+ const compiledIdentity=assertMainnetReleaseIdentity(binary,program,containmentAuthority);
  assert(Number.isSafeInteger(capacity)&&capacity>=binary.length&&capacity<=10*1024*1024-45,'Invalid ProgramData capacity.');
  assert(rent&&['program','programData','temporaryBuffer'].every(k=>u64(rent[k])&&rent[k]>0n),'Exact positive rent quotes required.');
  assert(lifetime&&typeof lifetime.lastValidBlockHeight==='bigint'&&lifetime.lastValidBlockHeight>0n,'Fresh blockhash lifetime required.');
@@ -56,7 +57,7 @@ export async function mainnetDeploymentPlan({binary,expectedHash,program,contain
  const close=closeFor(upgradeAuthority),closeBefore=closeFor(payer);
  assert(close.wireBytes<=1232);
  return {kind:'unsigned offline Mainnet deployment plan',authorizedToSubmit:false,signed:false,networkVerified:false,
-  program,programData,containmentAuthority,payer,upgradeAuthority,buffer,treasury:TREASURY,artifactSha256:expectedHash,binaryLength:binary.length,capacity,
+  program,programData,containmentAuthority,payer,upgradeAuthority,buffer,treasury:TREASURY,compiledIdentity,artifactSha256:expectedHash,binaryLength:binary.length,capacity,
   initialBufferAuthority:payer,finalBufferAuthority:upgradeAuthority,maxChunkBytes:maxChunk,transactionCount:rows.length,
   rent:{...rent,persistent:rent.program+rent.programData,conservativeConcurrentFundingBeforeFees:rent.program+rent.programData+rent.temporaryBuffer},
   feesPriced:false,priorityFeeLamports:'0',requiresFreshGenesisAndIdentityPreflight:true,requiresBufferByteReadbackBeforeHandoff:true,

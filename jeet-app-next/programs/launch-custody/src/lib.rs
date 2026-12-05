@@ -2,6 +2,8 @@
 mod caps;
 #[cfg(feature = "mainnet")]
 mod containment;
+#[cfg(feature = "mainnet")]
+mod release_identity;
 mod curve;
 mod fees;
 #[cfg(any(feature = "local-fee-test", feature = "devnet", feature = "mainnet"))]
@@ -79,6 +81,11 @@ pub fn process_instruction(
     accounts: &[AccountInfo],
     input: &[u8],
 ) -> ProgramResult {
+    #[cfg(feature = "mainnet")]
+    if !release_identity::matches_program(program_id) {
+        return Err(ProgramError::IncorrectProgramId);
+    }
+    #[cfg(not(feature = "mainnet"))]
     if program_id != &id() {
         return Err(ProgramError::IncorrectProgramId);
     }

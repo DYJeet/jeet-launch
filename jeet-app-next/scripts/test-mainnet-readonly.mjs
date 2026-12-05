@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { mainnetReleaseIdentityBytes } from '../src/lib/mainnet-release-identity.ts';
 import { createHash } from 'node:crypto';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -24,10 +25,9 @@ test('finalized verification requires exact loader identity, bytes and authority
     const program = decode.decode(new Uint8Array(32).fill(32));
     const authority = decode.decode(new Uint8Array(32).fill(72));
     const [programData] = await getProgramDerivedAddress({ programAddress: loader, seeds: [encode.encode(program)] });
-    const artifact = Buffer.alloc(80, 17);
+    const artifact = Buffer.alloc(160, 17);
     Buffer.from('7f454c46', 'hex').copy(artifact);
-    artifact.set(encode.encode(program), 4);
-    artifact.set(encode.encode(address('HVx69FZYW1bBkyK3RaVLNhhAPETZK9tA7E3CrHjrJ1wP')), 36);
+    artifact.set(mainnetReleaseIdentityBytes(program, authority), 8);
     const path = join(fixture, 'candidate.so');
     const sha256 = createHash('sha256').update(artifact).digest('hex');
     await writeFile(path, artifact);

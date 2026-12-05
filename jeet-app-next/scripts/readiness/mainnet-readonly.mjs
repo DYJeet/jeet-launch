@@ -1,5 +1,6 @@
 // No signer, keypair, transaction-building or submission dependency.
 import assert from 'node:assert/strict';
+import { assertMainnetReleaseIdentity } from '../../src/lib/mainnet-release-identity.ts';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -75,7 +76,7 @@ export async function verify(rpc, artifact, expectedHash, program, authority) {
   assert(bytes.length > PROGRAMDATA_HEADER && bytes.length <= maxCapacity);
   assert.equal(bytes.subarray(0, 4).toString('hex'), '7f454c46', 'Expected an ELF artifact.');
   assert.equal(hash(bytes), expectedHash, 'The local artifact hash differs from the expected hash.');
-  assert(bytes.includes(Buffer.from(encode.encode(TREASURY))), 'The local artifact does not include the approved treasury address.');
+  const compiledIdentity = assertMainnetReleaseIdentity(bytes, program);
   const [programData] = await getProgramDerivedAddress({ programAddress: LOADER, seeds: [encode.encode(program)] });
   const accounts = await rpc.getMultipleAccounts([program, programData], { ...final, encoding: 'base64' }).send(timeout());
   const [executable, state] = accounts.value;
@@ -92,7 +93,7 @@ export async function verify(rpc, artifact, expectedHash, program, authority) {
   assert(data.subarray(45 + bytes.length).every(n => n === 0), 'Unexpected nonzero ProgramData padding.');
   return {
     kind: 'finalized deployed artifact verification',
-    program, programData, upgradeAuthority: authority, sha256: expectedHash,
+    program, programData, compiledIdentity, upgradeAuthority: authority, sha256: expectedHash,
     programDataCapacity: data.length - PROGRAMDATA_HEADER, observedSlot: accounts.context.slot,
     deploymentSlot: data.readBigUInt64LE(4),
   };
@@ -196,8 +197,7 @@ async function preflight(rpc, [commit, challenge, signatures, artifact, expected
     manifest.profile?.feature === 'mainnet' && manifest.profile?.builder === '4.4.0' &&
     manifest.profile?.platformTools === 'v1.57' && manifest.profile?.arch === 'v0',
   'Build manifest differs from the reviewed source, public identities or executable.');
-  for (const signer of [identity.addresses.treasury, identity.addresses.containmentAuthority])
-    assert(bytes.includes(Buffer.from(encode.encode(signer))), 'Candidate is missing an expected compiled authority.');
+  const compiledIdentity = assertMainnetReleaseIdentity(bytes, identity.addresses.program, identity.addresses.containmentAuthority);
   const accounts = await checkNewDeploymentAccounts(rpc, identity.addresses);
   const external = await dependencies(rpc);
   assert(external.raydium.matchesLocallyReplayedPayload && !external.raydium.createPoolDisabled &&
@@ -206,7 +206,7 @@ async function preflight(rpc, [commit, challenge, signatures, artifact, expected
   const rent = await quote(rpc, bytes.length, amount(capacity));
   return {
     kind: 'read-only new deployment preflight',
-    identity, artifactSha256: expectedHash, accounts, dependencies: external, rent,
+    identity, compiledIdentity, artifactSha256: expectedHash, accounts, dependencies: external, rent,
     // This is a rent reference. Exact instruction fee and balance sufficiency require a deployment message plan.
     deploymentPayerCoversQuotedRent: accounts.deploymentPayerLamports >= rent.deploymentRentLamports.conservativeFundingBeforeFees,
     containmentAuthorityCoversQuotedRent: accounts.containmentAuthorityLamports + accounts.prefundedControlLamports >= rent.appRentLamports.releaseControl,

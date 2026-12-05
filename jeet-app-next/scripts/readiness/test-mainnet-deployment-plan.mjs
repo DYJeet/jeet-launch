@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash, generateKeyPairSync } from 'node:crypto';
 import { getAddressDecoder,getAddressEncoder,getCompiledTransactionMessageDecoder } from '@solana/kit';
+import { mainnetReleaseIdentityBytes } from '../../src/lib/mainnet-release-identity.ts';
 import { mainnetDeploymentPlan } from './mainnet-deployment-plan.mjs';
 import { TREASURY } from '../../src/lib/mainnet-identity.ts';
 const publicAddress=()=>getAddressDecoder().decode(generateKeyPairSync('ed25519').publicKey.export({type:'spki',format:'der'}).subarray(-32));
 function input(length=278128) {
  const program=publicAddress(),containmentAuthority=publicAddress();const binary=Buffer.alloc(length,12);Buffer.from('7f454c46','hex').copy(binary);
- [program,containmentAuthority,TREASURY].forEach((key,i)=>Buffer.from(getAddressEncoder().encode(key)).copy(binary,4+i*32));
+ binary.set(mainnetReleaseIdentityBytes(program,containmentAuthority),8);
  return {binary,expectedHash:createHash('sha256').update(binary).digest('hex'),program,containmentAuthority,payer:publicAddress(),upgradeAuthority:publicAddress(),buffer:publicAddress(),capacity:length,
  rent:{program:833120n,programData:1413769080n,temporaryBuffer:1413728440n},lifetime:{blockhash:'11111111111111111111111111111111',lastValidBlockHeight:123n}};
 }
@@ -31,5 +32,5 @@ test('final short chunk and larger selected upgrade capacity remain distinct fro
 test('identity substitution, authority aliasing, bad hashes, capacity and rent fail before a plan exists',async()=>{
  const values=input(1001);
  for(const patch of [{payer:values.upgradeAuthority},{buffer:values.program},{containmentAuthority:values.program},{expectedHash:'0'.repeat(64)},{capacity:1000},{capacity:10*1024*1024},{rent:{...values.rent,program:0n}},{program:'5PeRukdBmgnWVXvpz9cP1kxcQfDd4mF7h1h2xDb7To4Y'}])await assert.rejects(mainnetDeploymentPlan({...values,...patch}));
- const changed=Buffer.from(values.binary);changed.fill(0,4,36);await assert.rejects(mainnetDeploymentPlan({...values,binary:changed,expectedHash:createHash('sha256').update(changed).digest('hex')}),/compiled identity/);
+ const changed=Buffer.from(values.binary);changed.fill(0,4,36);await assert.rejects(mainnetDeploymentPlan({...values,binary:changed,expectedHash:createHash('sha256').update(changed).digest('hex')}),/identity record/);
 });

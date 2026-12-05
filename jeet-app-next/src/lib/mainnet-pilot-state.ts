@@ -1,5 +1,6 @@
 // Re-read finalized executable, loader authority and on-chain pilot gate before signing and submission.
 import { address, createSolanaRpc, getAddressDecoder, getAddressEncoder, getProgramDerivedAddress } from '@solana/kit';
+import { assertMainnetReleaseIdentity } from './mainnet-release-identity.ts';
 import type { MainnetPilotProfile } from './mainnet-pilot-policy.ts';
 const LOADER = address('BPFLoaderUpgradeab1e11111111111111111111111');
 export async function verifyMainnetPilotState(rpc: ReturnType<typeof createSolanaRpc>, profile: MainnetPilotProfile, allowClosed = false) {
@@ -23,5 +24,6 @@ export async function verifyMainnetPilotState(rpc: ReturnType<typeof createSolan
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', elf));
   const hash = Array.from(digest, n => n.toString(16).padStart(2,'0')).join('');
   if (hash !== profile.executableSha256) throw Error('Mainnet executable differs from the approved pilot artifact.');
+  assertMainnetReleaseIdentity(elf, profile.program, profile.containmentAuthority);
   return { observedSlot: snapshot.context.slot, programData, control, mode: g[9] as 0 | 1 };
 }
