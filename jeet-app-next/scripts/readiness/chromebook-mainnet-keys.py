@@ -14,6 +14,7 @@ import stat
 import subprocess
 
 ROLES = ("program", "containmentAuthority", "deploymentPayer", "initialUpgradeAuthority")
+GENERATED_ROLES = (*ROLES, "buffer")
 VAULT = Path.home() / ".jeet-mainnet-keys"
 ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 ED25519_PUBLIC_HEADER = bytes.fromhex("302a300506032b6570032100")
@@ -178,9 +179,9 @@ def main():
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    commands.add_parser("generate").add_argument("role", choices=ROLES)
+    commands.add_parser("generate").add_argument("role", choices=GENERATED_ROLES)
     check = commands.add_parser("verify")
-    check.add_argument("role", choices=ROLES)
+    check.add_argument("role", choices=GENERATED_ROLES)
     check.add_argument("backup_directory", type=Path)
     check.add_argument("expected_address")
     proof = commands.add_parser("sign-challenge")

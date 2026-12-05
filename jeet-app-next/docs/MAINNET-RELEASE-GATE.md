@@ -1,5 +1,27 @@
 # JeeT Launch Mainnet release gate
 
+## Current execution evidence — December 5, 2026
+
+The owner continues to defer key setup. No Mainnet deployment, public-chain transaction, SOL spending, public-write activation or hosting deployment was performed. The approved treasury and 65/35 curve split remain unchanged. `c1d04cb613e9fa2c9526b19ae422915200d0596c` records the verified executable/lifecycle milestone; subsequent signing-tool changes are tracked by this file's Git commit.
+
+| Requirement | Current result | Evidence / remaining gate |
+| --- | --- | --- |
+| Reproducible Mainnet-profile ELF | PASS for synthetic identities | Two clean builds from `3d9c5af00d9d3dc5bb179d89ec918b210ce097b9`, 281,976 bytes, SHA-256 `00791e0a881adc3db5d4ad8ccdad93bbf828623ea183f2f91d062bb123d74b90`; unique `JEETID01` binds program, containment and treasury. This fixture is banned from final promotion. |
+| Loader and authority integration | PASS locally | 285 finalized local transactions, 279 writes, whole-buffer readback, checked handoff, exact deployed hash/upgrade authority, closed initialization and signed pilot/closure transitions. No public chain used. |
+| Custody, migration, economic lifecycle | PASS on exact fixture locally | 27 positive / 49 expected-negative checks using captured genuine Mainnet Raydium SBF; atomic migration, LP burn, claims, conservation, post-migration swaps and rollback. Final owner-identity replay is still required. |
+| On-chain containment | PASS on exact fixture locally | 30 SBF simulations across modes 0/1/2 plus actual signed local control transitions. Claim/sell handler reachability is distinct from successful redemption, which has separate lifecycle evidence. |
+| Updated application | PASS on local HTTPS | Production Next build, signed-wire/origin/closure checks, real local SQLite, Chromium desktop/mobile emulation with synthetic Wallet Standard reader. Not hosted or genuine Phantom signing. |
+| Durable hosted backend | Prior PASS retained | Authentication/isolation plus December 3 forced restart, persistence, 60-client limit and 240-global limit. Normal Worker restored; December 4 authenticated health passed. No Worker change requires a repeat. |
+| Owner-local loader signing preparation | PASS with synthetic encrypted keys | Exact-message reconstruction, review-hash binding, separated signers, signature/wire assembly and hosted-key-use rejection. No owner key used; no sender enabled. |
+| Fee and rent quotation | PASS as synthetic planning reference | Mainnet read-only quote saved separately; 2.869562360 SOL conservative combined reference, including temporary buffer and closed control, excludes pilot/operating costs. Not final funding request. |
+| Final owner executable and authority provenance | PENDING owner public roles/proofs | Owner-local setup remains deferred; no cloud synthetic key may become a production identity. Final build, replay and refreshed exact funding must follow those roles. |
+| Genuine installed Phantom | PARTIAL | Connection/rejection owner-confirmed PASS. Approval/submission/finalized settlement/balances require public Devnet wallet and a separately authorized bounded test. |
+| Protected hosted acceptance | BLOCKED | Existing protected Preview is preserved. No share links, protection bypasses or new deployments were attempted. An authorized protected test path is needed to test the actual current candidate there. |
+| Mainnet deployment and public trading | NO-GO | Final-identity gates, real wallet/hosted acceptance, fresh dependency/cost verification and separate bounded deployment/pilot/public-release approvals remain required. |
+
+Receipts: `artifacts/mainnet-candidate/{sbf-reproduction,local-deployment,local-replay,containment-matrix,private-pilot-integration,fixture-message-quote}-2026-12-05.json`. Internal review is not an independent audit or a security guarantee. External upgradeable Raydium/provider risk, owner-device/key compromise, single containment authority, zero-priority transaction landing, limited free-tier capacity and absent native iPhone acceptance remain material limitations. Closing JeeT cannot undo settlements or pause external AMM trading. Do not launch unrestricted trading on these results alone.
+
+
 **Owner amendment — December 3, 2026:** An external or independent audit is not a mandatory completion milestone. Required internal validation remains incomplete until the final owner-identity executable, custody/migration/containment regressions, dependency checks, hosted recovery and genuine signing acceptance have supporting evidence. Internal review is not an independent audit or a security guarantee. Start with separately authorized, exposure-limited, authority-only Mainnet acceptance before any public release. See [current validation](MAINNET-INTERNAL-VALIDATION.md).
 
 **Decision on November 19, 2026: NO-GO for Mainnet deployment, public creation, and trading.** Baseline `daec334`, branch `repair/functional-devnet-beta`. Approved curve fees remain 65 bps platform and 35 bps creator. Approved treasury remains `HVx69FZYW1bBkyK3RaVLNhhAPETZK9tA7E3CrHjrJ1wP`. This review used local tests, project artifacts, source inspection, and read-only RPC queries.

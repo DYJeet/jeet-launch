@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "network": "disposable local validator simulation",
+  "executableSha256": "00791e0a881adc3db5d4ad8ccdad93bbf828623ea183f2f91d062bb123d74b90",
+  "program": "G9dBv6rvtg96ua1B1cAcGQh4fRikq8xA3GMgbydR3Cts",
+  "compiledIdentity": {
+    "schema": "JEETID01",
+    "offset": 258968,
+    "program": "G9dBv6rvtg96ua1B1cAcGQh4fRikq8xA3GMgbydR3Cts",
+    "containmentAuthority": "5UwSfSBZDPuFZP1MoSiqzisfXZmdiE5xhqmgLi6B1mG5",
+    "treasury": "HVx69FZYW1bBkyK3RaVLNhhAPETZK9tA7E3CrHjrJ1wP"
+  },
+  "fixtureOnly": true,
+  "genesisControlInjection": true,
+  "ownerAuthoritySigned": false,
+  "publicBlockchainTransactions": 0,
+  "simulatedTransactions": 30,
+  "checks": [
+    {
+      "mode": 0,
+      "tag": 0,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 0,
+      "tag": 2,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 0,
+      "tag": 16,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 0,
+      "tag": 19,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 0,
+      "tag": 21,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 0,
+      "tag": 22,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 0,
+      "tag": 23,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 0,
+      "tag": 20,
+      "result": "redemption/claim reaches its own handler; legitimate account lifecycle is separately replayed"
+    },
+    {
+      "mode": 0,
+      "tag": 10,
+      "result": "redemption/claim reaches its own handler; legitimate account lifecycle is separately replayed"
+    },
+    {
+      "mode": 0,
+      "result": "unauthorized reopen denied and control bytes unchanged"
+    },
+    {
+      "mode": 1,
+      "tag": 0,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 1,
+      "tag": 2,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 1,
+      "tag": 16,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 1,
+      "tag": 19,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 1,
+      "tag": 21,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 1,
+      "tag": 22,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 1,
+      "tag": 23,
+      "result": "exposure denied before handler"
+    },
+    {
+      "mode": 1,
+      "tag": 20,
+      "result": "redemption/claim reaches its own handler; legitimate account lifecycle is separately replayed"
+    },
+    {
+      "mode": 1,
+      "tag": 10,
+      "result": "redemption/claim reaches its own handler; legitimate account lifecycle is separately replayed"
+    },
+    {
+      "mode": 1,
+      "result": "unauthorized reopen denied and control bytes unchanged"
+    },
+    {
+      "mode": 2,
+      "tag": 0,
+      "result": "public gate admits to rejecting malformed handler"
+    },
+    {
+      "mode": 2,
+      "tag": 2,
+      "result": "public gate admits to rejecting malformed handler"
+    },
+    {
+      "mode": 2,
+      "tag": 16,
+      "result": "public gate admits to rejecting malformed handler"
+    },
+    {
+      "mode": 2,
+      "tag": 19,
+      "result": "public gate admits to rejecting malformed handler"
+    },
+    {
+      "mode": 2,
+      "tag": 21,
+      "result": "public gate admits to rejecting malformed handler"
+    },
+    {
+      "mode": 2,
+      "tag": 22,
+      "result": "public gate admits to rejecting malformed handler"
+    },
+    {
+      "mode": 2,
+      "tag": 23,
+      "result": "public gate admits to rejecting malformed handler"
+    },
+    {
+      "mode": 2,
+      "tag": 20,
+      "result": "redemption/claim reaches its own handler; legitimate account lifecycle is separately replayed"
+    },
+    {
+      "mode": 2,
+      "tag": 10,
+      "result": "redemption/claim reaches its own handler; legitimate account lifecycle is separately replayed"
+    },
+    {
+      "mode": 2,
+      "result": "unauthorized reopen denied and control bytes unchanged"
+    }
+  ],
+  "logs": "/tmp/jeet-containment-matrix-BLtSXh"
+}

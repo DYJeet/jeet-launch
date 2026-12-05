@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic encrypted-key/signature/CLI regression and approved Mainnet read-only fixture quote",
+  "nodeTestsPassed": 14,
+  "pythonTestsPassed": 3,
+  "ownerKeysUsed": false,
+  "publicBlockchainTransactions": 0,
+  "sourceSha256": {
+    "scripts/readiness/mainnet-deployment-signatures.mjs": "8b3126c77ebf051758f5205438d211f1b427eeb5608264ec878366e7010e0d3f",
+    "scripts/readiness/owner-sign-deployment.mjs": "b0ceee593035b1e7b68eb9c0e9d62f5d4abc6f15fbe5291b63a2649de922e8ca",
+    "scripts/readiness/mainnet-deployment-files.mjs": "079b79885e2b52c8365abc95c7ca718a8346812f64b6c536ec26e8a8cf0e98e6",
+    "scripts/readiness/mainnet-deployment-quote.mjs": "ab74a39a67db07362eca16160d5120d69ea378a0c25ee45defcc9ed9427700d2",
+    "scripts/readiness/chromebook-mainnet-keys.py": "7e4afdfa7c85f584c5beec873cda393774dda886f60fbb5d80438c1f3f645534"
+  }
+}

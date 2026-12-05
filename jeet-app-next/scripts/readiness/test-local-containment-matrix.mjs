@@ -1,5 +1,6 @@
 // Exact SBF simulation on disposable loopback validators. No public RPC or owner keys.
 import assert from 'node:assert/strict';
+import {assertMainnetReleaseIdentity} from '../../src/lib/mainnet-release-identity.ts';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtemp, writeFile, readFile, open } from 'node:fs/promises';
@@ -8,12 +9,15 @@ import { address, AccountRole, generateKeyPairSigner, createTransactionMessage,
   setTransactionMessageFeePayerSigner, setTransactionMessageLifetimeUsingBlockhash,
   appendTransactionMessageInstructions, compileTransaction, getBase64EncodedWireTransaction,
   getProgramDerivedAddress } from '@solana/kit';
-const [validator, elf, report] = process.argv.slice(2);
+const [validator, elf, report, candidateProgram, candidateHash] = process.argv.slice(2);
+assert(Boolean(candidateProgram)===Boolean(candidateHash), 'Provide both public program and expected hash for a new fixture.');
 assert(validator && elf && report, 'Provide validator, exact fixture ELF and new report path.');
-const program = address('36VASLSKLFD2KokjXG7V28veZvXEsyHRKefLonPaAKzv');
+const program = address(candidateProgram??'36VASLSKLFD2KokjXG7V28veZvXEsyHRKefLonPaAKzv');
 const system = address('11111111111111111111111111111111');
-const expectedHash = '179071216484a1fd58d17cf029dc74809feaa630f0ae20e3174906532db7a83e';
-assert.equal(createHash('sha256').update(await readFile(elf)).digest('hex'), expectedHash);
+const expectedHash = candidateHash??'179071216484a1fd58d17cf029dc74809feaa630f0ae20e3174906532db7a83e';
+assert.match(expectedHash,/^[a-f0-9]{64}$/);
+const executable=await readFile(elf);assert.equal(createHash('sha256').update(executable).digest('hex'), expectedHash);
+const compiledIdentity=candidateProgram?assertMainnetReleaseIdentity(executable,program):undefined;
 const payer = await generateKeyPairSigner();
 const [control,bump] = await getProgramDerivedAddress({programAddress:program,seeds:['release-control']});
 const dir = await mkdtemp('/tmp/jeet-containment-matrix-');
@@ -70,7 +74,7 @@ for(const mode of [0,1,2]) {
  }
 }
 const evidence={status:'PASS',network:'disposable local validator simulation',executableSha256:expectedHash,
- fixtureOnly:true,genesisControlInjection:true,ownerAuthoritySigned:false,publicBlockchainTransactions:0,
+ program,compiledIdentity,fixtureOnly:true,genesisControlInjection:true,ownerAuthoritySigned:false,publicBlockchainTransactions:0,
  simulatedTransactions:checks.length,checks,logs:dir};
 await writeFile(report,JSON.stringify(evidence,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({status:evidence.status,checks:checks.length,report}));

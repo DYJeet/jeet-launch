@@ -1,0 +1,91 @@
+{
+  "kind": "read-only Mainnet deployment funding quote",
+  "quotedAt": "2026-12-05T14:01:29.974Z",
+  "genesis": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "blockHeight": "455813301",
+  "lastValidBlockHeight": "455813440",
+  "sourceCommit": "3d9c5af00d9d3dc5bb179d89ec918b210ce097b9",
+  "ownerIdentityVerified": false,
+  "funding": {
+    "persistentLoaderRentLamports": "1434150040",
+    "temporaryBufferRentLamports": "1433276280",
+    "persistentControlRentLamports": "701040",
+    "loaderTransactionFeesLamports": "1430000",
+    "controlTransactionFeeLamports": "5000",
+    "deploymentPayerConservativeGrossLamports": "2868856320",
+    "containmentConservativeGrossLamports": "706040",
+    "combinedConservativeGrossLamports": "2869562360",
+    "priorityFeeLamports": "0"
+  },
+  "feeQuotation": {
+    "pricedMessages": 6,
+    "method": "First/last loader writes cross-checked; intermediate writes use the same single-signature zero-priority fee class. All other messages quoted individually.",
+    "requiresFreshBatchRepricingBeforeSubmission": true
+  },
+  "excludes": [
+    "Pilot transactions and trading capital",
+    "Token and metadata accounts",
+    "Migration rent and external AMM creation fees",
+    "Retries, recovery transactions and subsequent upgrades"
+  ],
+  "limitations": [
+    "Read-only quote is not deployment approval.",
+    "Requote current owner-identity bytes, capacity and messages before approval; expired blockhashes require new messages.",
+    "Buffer rent is temporary and separately identified; conservative funding adds concurrent rents and does not assume immediate refund availability.",
+    "Verify owner proofs, free program/buffer addresses, build provenance and dependencies separately.",
+    "No release opening or public-trading instruction is included."
+  ],
+  "status": "PASS_READ_ONLY_SYNTHETIC_REFERENCE",
+  "syntheticOnly": true,
+  "finalOwnerFundingRequest": false,
+  "publicBlockchainTransactions": 0,
+  "fullQuoteSha256": "90d8c52cda1156c4c589a6249a0cb8e9c28a7c1a036a8460161319b710323aaf",
+  "program": "G9dBv6rvtg96ua1B1cAcGQh4fRikq8xA3GMgbydR3Cts",
+  "executableSha256": "00791e0a881adc3db5d4ad8ccdad93bbf828623ea183f2f91d062bb123d74b90",
+  "executableBytes": 281976,
+  "capacity": 281976,
+  "quotedMessageSamples": [
+    {
+      "name": "create-and-initialize-buffer",
+      "messageSha256": "9b499c75f4eec7af3fccddceff9a7b11ca37de8b456570ffa45fb8811362a32e",
+      "feeLamports": "10000",
+      "feeBasis": "RPC getFeeForMessage",
+      "pricedMessageSha256": "9b499c75f4eec7af3fccddceff9a7b11ca37de8b456570ffa45fb8811362a32e"
+    },
+    {
+      "name": "write-buffer",
+      "messageSha256": "b6fb2ff754ae02d3f1a54ed3d64f9405b210959576ccfc46826e4f4bf84c3b0f",
+      "feeLamports": "5000",
+      "feeBasis": "RPC getFeeForMessage",
+      "pricedMessageSha256": "b6fb2ff754ae02d3f1a54ed3d64f9405b210959576ccfc46826e4f4bf84c3b0f"
+    },
+    {
+      "name": "write-buffer",
+      "messageSha256": "15afb53f89e520cba5182e59cc9da83f85cc9dd44e2d61eea572b65b007f5714",
+      "feeLamports": "5000",
+      "feeBasis": "RPC getFeeForMessage",
+      "pricedMessageSha256": "15afb53f89e520cba5182e59cc9da83f85cc9dd44e2d61eea572b65b007f5714"
+    },
+    {
+      "name": "checked-buffer-authority-handoff",
+      "messageSha256": "9c3cc97699553eabb893879b5f85492f0542c611ffd0ce999b3d9a161683b0d4",
+      "feeLamports": "10000",
+      "feeBasis": "RPC getFeeForMessage",
+      "pricedMessageSha256": "9c3cc97699553eabb893879b5f85492f0542c611ffd0ce999b3d9a161683b0d4"
+    },
+    {
+      "name": "create-program-and-deploy",
+      "messageSha256": "f683ad61b22f687ed5411469d15582c93ae81339271e5e579876228bc1478d3b",
+      "feeLamports": "15000",
+      "feeBasis": "RPC getFeeForMessage",
+      "pricedMessageSha256": "f683ad61b22f687ed5411469d15582c93ae81339271e5e579876228bc1478d3b"
+    },
+    {
+      "name": "initialize-closed-release-control",
+      "messageSha256": "c0083455766c6dbc82b817fcb6069148dc339132b40381f9b0f4336f92e8baa0",
+      "feeLamports": "5000",
+      "feeBasis": "RPC getFeeForMessage",
+      "pricedMessageSha256": "c0083455766c6dbc82b817fcb6069148dc339132b40381f9b0f4336f92e8baa0"
+    }
+  ]
+}

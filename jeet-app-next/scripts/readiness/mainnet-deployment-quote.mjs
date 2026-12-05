@@ -34,11 +34,18 @@ export async function quoteMainnetDeployment(rpc,input,{minimumIntervalMs=150}={
  const initialization={name:'initialize-closed-release-control',wireBytes,requiredSigners:Object.keys(tx.signatures),
   messageBase64:Buffer.from(tx.messageBytes).toString('base64'),messageSha256:createHash('sha256').update(tx.messageBytes).digest('hex')};
  const rows=[...plan.rows,initialization],quotes=[];
- for(const row of rows){
-  const fee=(await rpc.getFeeForMessage(row.messageBase64,{commitment:'finalized'}).send(options())).value;
+ let writeQuote,pricedMessages=0;
+ const lastWrite=plan.rows.findLastIndex(row=>row.name==='write-buffer');
+ for(const [index,row] of rows.entries()){
+  // Loader writes all have one Ed25519 signature, no precompile and no priority-price instruction.
+  // Quote first and last writes; reuse their fee only for intermediate identical fee classes.
+  const reused=row.name==='write-buffer'&&writeQuote&&index!==lastWrite;
+  const fee=reused?writeQuote.fee:((await rpc.getFeeForMessage(row.messageBase64,{commitment:'finalized'}).send(options())).value);
+  if(!reused)pricedMessages++;
   assert(valid(fee)&&fee>0n,'Fee unavailable; rebuild and reprice with a fresh blockhash.');
-  quotes.push({name:row.name,messageSha256:row.messageSha256,feeLamports:fee});
-  if(minimumIntervalMs)await new Promise(r=>setTimeout(r,minimumIntervalMs));
+  if(row.name==='write-buffer'){if(writeQuote)assert.equal(fee,writeQuote.fee,'Loader write fee changed during quotation.');else writeQuote={fee,messageSha256:row.messageSha256};}
+  quotes.push({name:row.name,messageSha256:row.messageSha256,feeLamports:fee,feeBasis:reused?'equivalent single-signature zero-priority loader write':'RPC getFeeForMessage',pricedMessageSha256:reused?writeQuote.messageSha256:row.messageSha256});
+  if(!reused&&minimumIntervalMs)await new Promise(r=>setTimeout(r,minimumIntervalMs));
  }
  const height=await rpc.getBlockHeight({commitment:'finalized'}).send(options());
  assert(typeof height==='bigint'&&height>=0n&&height+32n<lifetime.lastValidBlockHeight,'Quote lifetime is too short; rebuild and reprice.');
@@ -47,7 +54,7 @@ export async function quoteMainnetDeployment(rpc,input,{minimumIntervalMs=150}={
  const containmentMaximum=rents.releaseControl+controlFee;
  return {kind:'read-only Mainnet deployment funding quote',authorizedToSubmit:false,signed:false,
   quotedAt:new Date().toISOString(),genesis:MAINNET_GENESIS,blockHeight:height,lastValidBlockHeight:lifetime.lastValidBlockHeight,
-  plan,closedControlInitialization:initialization,releaseControl:control,fees:quotes,
+  plan,closedControlInitialization:initialization,releaseControl:control,fees:quotes,feeQuotation:{pricedMessages,method:'First/last loader writes cross-checked; intermediate writes use the same single-signature zero-priority fee class. All other messages quoted individually.',requiresFreshBatchRepricingBeforeSubmission:true},
   funding:{persistentLoaderRentLamports:rents.program+rents.programData,temporaryBufferRentLamports:rents.temporaryBuffer,
    persistentControlRentLamports:rents.releaseControl,loaderTransactionFeesLamports:loaderFees,controlTransactionFeeLamports:controlFee,
    deploymentPayerConservativeGrossLamports:payerMaximum,containmentConservativeGrossLamports:containmentMaximum,
